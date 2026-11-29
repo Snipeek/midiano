@@ -1,42 +1,73 @@
 import { Destination, context } from 'tone';
 
-let mediaStreamDest, recorder;
+let mediaStreamDest, recorder, ownedTracks = [], keepAlive = null;
+const stopKeepAlive = () => { try { keepAlive?.stop(); } catch (e) { /* уже остановлен */ } keepAlive = null; };
 
 export const record = {
-    start: async () => {
+    // opts.screen: true — захват экрана; false — камера (cameraStream), а без неё — только звук Tone
+    start: async (opts = {}) => {
+      const screen = opts.screen !== false;
       try {
-        // 1. Захватываем экран
-        const screenStream = await navigator.mediaDevices.getDisplayMedia({
-          video: true,
-          audio: {
-                echoCancellation: false,
-                noiseSuppression: false,
-                sampleRate: 44100,
-                suppressLocalAudioPlayback: false
-            },
-            systemAudio: 'include'
-        });
-        
+        // 1. Видео: экран или камера
+        let videoTracks = [];
+        ownedTracks = [];
+        if (screen) {
+          // Звук НЕ запрашиваем у экрана: Tone пишется напрямую через WebAudio (mediaStreamDest ниже),
+          // а «системный звук» добавил бы вторую копию с колонок с задержкой вывода (Bluetooth 150–250 мс) —
+          // она и звучит как «аудио отстаёт от картинки»
+          const screenStream = await navigator.mediaDevices.getDisplayMedia({
+            video: true,
+            audio: false
+          });
+          videoTracks = screenStream.getVideoTracks();
+          ownedTracks = [...screenStream.getTracks()]; // гасим при остановке — иначе индикатор записи остаётся в браузере
+        } else if (opts.cameraStream) {
+          videoTracks = opts.cameraStream.getVideoTracks(); // камера не наша: дорожки не трогаем
+        }
+        const audioOnly = videoTracks.length === 0;
+
+        // 2. Звук Tone. Контекст обязан работать ДО старта рекордера: пока он приостановлен
+        // (оверлей «press to start»), дорожка mediaStreamDest не выдаёт данные, аудио начинается позже
+        // видео, а MP4-муксер Chrome ставит ему метку 0 — весь звук уезжает на секунды раньше картинки.
+        if (context.state !== 'running') await context.resume();
         mediaStreamDest = context.createMediaStreamDestination();
-        
+
         // 3. Подключаем Tone.js
         Destination.connect(mediaStreamDest);
-        
+        // «Keep-alive»: Chrome не выдаёт данные с MediaStreamDest, пока граф молчит — первая порция
+        // аудио появляется только с первым ударом, а MP4-муксер ставит ей метку 0 (звук уезжал на 12–17 с
+        // раньше картинки). Неслышимый синус 20 Гц прямо в dest (не в колонки) держит дорожку с t=0.
+        keepAlive = context.createOscillator();
+        const kaGain = context.createGain(); kaGain.gain.value = 1e-4;
+        keepAlive.frequency.value = 20; keepAlive.connect(kaGain).connect(mediaStreamDest); keepAlive.start();
+
         // 4. Смешиваем потоки
         const mixedStream = new MediaStream([
-          ...screenStream.getVideoTracks(),
+          ...videoTracks,
           ...mediaStreamDest.stream.getAudioTracks()
         ]);
-  
-        // 5. Проверяем поддерживаемые форматы
-        const mimeType = 'video/webm';
-  
+
+        // 5. Контейнер: просим MP4 (Chrome 126+, Safari); если браузер не умеет — WebM как раньше
+        const candidates = audioOnly ? [
+          'audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus', 'audio/webm',
+        ] : [
+          'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+          'video/mp4;codecs=avc1,mp4a.40.2',
+          'video/mp4',
+          'video/webm;codecs=vp9,opus',
+          'video/webm;codecs=vp8,opus',
+          'video/webm',
+        ];
+        const fallback = audioOnly ? 'audio/webm' : 'video/webm';
+        const mimeType = candidates.find((t) => MediaRecorder.isTypeSupported(t)) || fallback;
+        const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+
         recorder = new MediaRecorder(mixedStream, {
           mimeType,
           audioBitsPerSecond: 128000,
-          videoBitsPerSecond: 2500000
+          ...(audioOnly ? {} : { videoBitsPerSecond: 2500000 })
         });
-  
+
         const chunks = [];
         recorder.ondataavailable = e => chunks.push(e.data);
         recorder.onstop = () => {
@@ -44,36 +75,32 @@ export const record = {
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `tonejs-recording-${new Date().toISOString()}.webm`;
+          a.download = `tonejs-recording-${new Date().toISOString()}.${ext}`;
           a.click();
         };
-  
+
         recorder.start(1000); // Записываем сегменты каждую секунду
-        console.log("Recording started with Tone.js audio");
-        
+        console.log(`Recording started with Tone.js audio (${mimeType})`);
+        return true;
+
       } catch (error) {
         console.error("Recording error:", error);
+        stopKeepAlive();
+        ownedTracks.forEach(t => t.stop()); ownedTracks = [];
+        if (mediaStreamDest) Destination.disconnect(mediaStreamDest);
+        return false; // пользователь отменил выбор экрана или доступ запрещён — запись не идёт
       }
     },
-    
+
     stop: () => {
+      stopKeepAlive();
       if (recorder && recorder.state !== 'inactive') {
         recorder.stop();
-        if (mediaStreamDest) {
-          Destination.disconnect(mediaStreamDest);
-        }
+        if (mediaStreamDest) Destination.disconnect(mediaStreamDest);
+        // Гасим только захваченный экран/звук системы — дорожки камеры не наши
+        ownedTracks.forEach(t => t.stop());
+        ownedTracks = [];
         console.log("Recording stopped");
       }
     }
 };
-
-
-let gui = null;
-
-export const addRecord = (gu) => {
-    gui = gu;
-
-    gui.add(record, 'start').name('● Начать запись');
-    const stopBtn = gui.add(record, 'stop').name('■ Остановить');
-    stopBtn.domElement.style.display = 'none'; // Скрываем кнопку стоп изначально
-}
