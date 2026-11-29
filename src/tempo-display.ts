@@ -4,12 +4,19 @@
 // Метроном и громкость — те же, что в панелях: бар читает состояние сам (фейдеры, CC, панель),
 // а изменения шлёт через переданные хуки, поэтому всё всегда синхронно.
 
-import { Scrubber } from './ui';
+import { Scrubber, ScrubberOpts } from './ui';
+import { clampBpm } from './domain/tempo';
 
-const clamp = (v) => Math.max(40, Math.min(500, Math.round(v)));
-const dbFmt = (v) => (v <= -60 ? '−∞' : Math.round(v) + ' dB');
+const dbFmt = (v: number): string => (v <= -60 ? '−∞' : Math.round(v) + ' dB');
 
-export function createTempoDisplay(getBpm, setBpm, hooks = {}) {
+/** Хуки состояния: бар читает значения сам и шлёт изменения через set — все источники остаются синхронными. */
+export type TempoDisplayHooks = {
+    metro?: { get: () => boolean; set: (v: boolean) => void; beats?: { get: () => number; set: (v: number) => void } };
+    master?: { get: () => number; set: (v: number) => void };
+    record?: { get: () => { visible: boolean; recording: boolean }; toggle: () => Promise<void> };
+};
+
+export function createTempoDisplay(getBpm: () => number, setBpm: (v: number) => void, hooks: TempoDisplayHooks = {}): void {
     const style = document.createElement('style');
     style.textContent = `
 /* Как Dynamic Island: одна капсула, в компактном виде — только главное, без вложенных коробок;
@@ -44,7 +51,7 @@ export function createTempoDisplay(getBpm, setBpm, hooks = {}) {
 .tb-rec[hidden]{display:none}
 .tb-rec svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none}
 .tb-rec:hover{color:var(--text);background:var(--bg-hover)}
-.tb-rec.on{color:#ff4a4a;background:rgba(255,80,80,.12);animation:tb-pulse 1s ease-in-out infinite}
+.tb-rec.on{color:var(--recording-color,#ff4a4a);background:rgba(255,80,80,.12);animation:tb-pulse 1s ease-in-out infinite}
 .tb-rec.on svg{fill:currentColor;stroke:none}
 @keyframes tb-pulse{0%,100%{opacity:1}50%{opacity:.55}}
 .tb-master{height:32px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:12px;border:none;
@@ -54,6 +61,11 @@ export function createTempoDisplay(getBpm, setBpm, hooks = {}) {
 #top-bar .ui-scrubber:hover{background:var(--bg-hover)}
 #top-bar .ui-scrubber .ui-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);left:12px}
 #top-bar .ui-scrubber .ui-val{font-size:11px;font-weight:600}
+#top-bar .ui-scrubber.ui-collapsed{flex:0 0 auto;width:auto;padding:0 8px} /* свёрнуто: капсула по ширине значения */
+#top-bar .ui-scrubber.ui-collapsed{display:flex;align-items:center;justify-content:center}
+#top-bar .ui-scrubber.ui-collapsed .ui-val{position:static;transform:none;line-height:1;top:auto} /* значение в потоке, по центру капсулы */
+#top-bar .ui-scrubber.ui-collapsed .ui-label{display:none} /* свёрнуто: только значение */
+#top-bar .ui-scrubber.ui-collapsed .ui-val{color:var(--text);font-weight:600}
 .tb-pop > .ui-scrubber{flex:1 1 0;min-width:0;background:var(--bg-control)!important}
 .tb-metro-wrap{display:flex;align-items:center}
 /* Второй ряд — «Долей в такте»: виден, только когда метроном включён (не на ховере) */
@@ -71,36 +83,37 @@ export function createTempoDisplay(getBpm, setBpm, hooks = {}) {
     const row = document.createElement('div');
     row.className = 'tb-row';
     bar.append(row);
-    const sep = () => { const s = document.createElement('i'); s.className = 'tb-sep'; return s; };
+    const sep = (): HTMLElement => { const s = document.createElement('i'); s.className = 'tb-sep'; return s; };
     const box = document.createElement('div');
     box.id = 'tempo-display';
-    box.title = 'Темп: тяните вверх/вниз или кликните, чтобы ввести';
+    box.title = 'Темп: тяните вправо/влево или кликните, чтобы ввести';
     box.innerHTML = '<span class="td-value"></span><span class="td-unit">BPM</span>';
     row.append(box);
     document.body.append(bar);
-    const value = box.querySelector('.td-value');
+    const value = box.querySelector('.td-value') as HTMLElement;
 
-    // Отображение: следим за общим темпом (его меняют GUI, метроном, автоподстройка после записи)
-    let shown = null;
+    // Бар стоит строго по центру окна (left:50% + translateX(-50%) в CSS), независимо от ширины сайдбаров.
+    // Следим только за общим темпом (его меняют GUI, метроном, автоподстройка после записи).
+    let shown: number | null = null;
     (function tick() {
         const v = getBpm();
-        if (v !== shown) { shown = v; value.textContent = v; }
+        if (v !== shown) { shown = v; value.textContent = String(v); }
         requestAnimationFrame(tick);
     })();
 
-    // Тянуть вверх/вниз: 4 px = 1 BPM
-    let dragging = false, moved = false, startY = 0, startV = 0;
+    // Тянуть вправо/влево: 4 px = 1 BPM (вправо — быстрее)
+    let dragging = false, moved = false, startX = 0, startV = 0;
     box.addEventListener('pointerdown', (e) => {
-        if (e.target.tagName === 'INPUT') return;
-        dragging = true; moved = false; startY = e.clientY; startV = getBpm();
+        if (e.target instanceof Element && e.target.tagName === 'INPUT') return;
+        dragging = true; moved = false; startX = e.clientX; startV = getBpm();
         box.setPointerCapture(e.pointerId);
         e.preventDefault();
     });
     box.addEventListener('pointermove', (e) => {
         if (!dragging) return;
-        const dy = startY - e.clientY;
-        if (Math.abs(dy) > 2) { moved = true; box.classList.add('td-drag'); }
-        if (moved) setBpm(clamp(startV + Math.round(dy / 4)));
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 2) { moved = true; box.classList.add('td-drag'); }
+        if (moved) setBpm(clampBpm(startV + Math.round(dx / 4)));
     });
     box.addEventListener('pointerup', () => {
         if (!dragging) return;
@@ -110,20 +123,20 @@ export function createTempoDisplay(getBpm, setBpm, hooks = {}) {
     });
 
     // Ввод с клавиатуры: Enter — применить, Esc — отмена, потеря фокуса — применить
-    function beginEdit() {
+    function beginEdit(): void {
         const input = document.createElement('input');
         input.type = 'number'; input.min = '40'; input.max = '500'; input.step = '1';
         input.value = String(getBpm());
         value.replaceWith(input);
         input.focus(); input.select();
         let closed = false;
-        const done = (apply) => {
+        const done = (apply: boolean) => {
             if (closed) return; // Enter и последующий blur не должны закрывать дважды
             closed = true;
-            if (apply) { const v = parseInt(input.value, 10); if (!isNaN(v)) setBpm(clamp(v)); }
+            if (apply) { const v = parseInt(input.value, 10); if (!isNaN(v)) setBpm(clampBpm(v)); }
             input.replaceWith(value);
             // Обновляем подпись сразу: rAF-тик может не работать в фоновой вкладке
-            value.textContent = getBpm();
+            value.textContent = String(getBpm());
         };
         input.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') done(true);
@@ -135,7 +148,8 @@ export function createTempoDisplay(getBpm, setBpm, hooks = {}) {
 
     // ---- Метроном (слева): кнопка-тогл; настройки метронома — второй ряд шторки, всегда видны.
     // Состояние читаем сами, чтобы совпадать с любыми внешними изменениями ----
-    if (hooks.metro) {
+    const metro = hooks.metro;
+    if (metro) {
         const m = document.createElement('button');
         m.type = 'button'; m.className = 'tb-metro';
         m.setAttribute('role', 'switch'); m.setAttribute('aria-label', 'Метроном');
@@ -143,10 +157,10 @@ export function createTempoDisplay(getBpm, setBpm, hooks = {}) {
         // Иконка метронома (пирамида с маятником и грузиком); цвет — текущее состояние
         m.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 18H4z"/><path d="M12 18.5 16.5 7"/><circle cx="15" cy="11.5" r="1.6"/><path d="M12 21v-.5"/></svg>';
         row.prepend(m, sep());
-        let shownOn = null;
-        m.addEventListener('click', () => hooks.metro.set(!hooks.metro.get()));
+        let shownOn: boolean | null = null;
+        m.addEventListener('click', () => metro.set(!metro.get()));
         (function tick() {
-            const on = !!hooks.metro.get();
+            const on = !!metro.get();
             if (on !== shownOn) { shownOn = on; m.classList.toggle('on', on); bar.classList.toggle('metro-on', on); m.setAttribute('aria-checked', String(on)); }
             requestAnimationFrame(tick);
         })();
@@ -155,41 +169,51 @@ export function createTempoDisplay(getBpm, setBpm, hooks = {}) {
         const pop = document.createElement('div');
         pop.className = 'tb-pop';
         bar.append(pop);
-        const scrub = (opts, get, set) => {
+        const scrub = (opts: ScrubberOpts, get: () => number, set: (v: number) => void) => {
             const s = Scrubber({ ...opts, ticks: 0, value: get(), onChange: set });
             pop.append(s.el);
-            let shown = null;
-            (function tick() { const x = get(); if (x !== shown) { shown = x; s.set(x); } requestAnimationFrame(tick); })();
+            let last: number | null = null;
+            (function tick() { const x = get(); if (x !== last) { last = x; s.set(x); } requestAnimationFrame(tick); })();
             return s;
         };
-        if (hooks.metro.beats) scrub({ label: 'Долей в такте', min: 2, max: 12, step: 1, format: (v) => String(Math.round(v)) }, hooks.metro.beats.get, hooks.metro.beats.set);
+        const beats = metro.beats;
+        if (beats) scrub({ label: 'Долей в такте', min: 2, max: 12, step: 1, format: (v) => String(Math.round(v)) }, beats.get, beats.set);
     }
 
     // ---- Общая громкость (справа): наш Scrubber −24…+24 dB; читаем сами (фейдеры, CC) ----
-    if (hooks.master) {
-        const s = Scrubber({ label: 'Общая громкость', min: -24, max: 24, step: 1, ticks: 0, value: hooks.master.get(), format: dbFmt, onChange: hooks.master.set });
+    const master = hooks.master;
+    if (master) {
+        // Свёрнуто: только значение, без трека. Клик разворачивает диапазон, клик снаружи — сворачивает обратно.
+        const collapse = (): void => s.el.classList.add('ui-collapsed');
+        const outside = (e: PointerEvent): void => {
+            if (!s.el.contains(e.target as Node)) { collapse(); document.removeEventListener('pointerdown', outside, true); }
+        };
+        const s = Scrubber({ label: 'Общая громкость', min: -24, max: 24, step: 1, ticks: 0, value: master.get(), format: dbFmt, onChange: master.set,
+            onExpand: () => document.addEventListener('pointerdown', outside, true) });
+        s.el.classList.add('ui-collapsed');
         row.append(sep(), s.el);
-        let shownDb = null;
-        (function tick() { const db = hooks.master.get(); if (db !== shownDb) { shownDb = db; s.set(db); } requestAnimationFrame(tick); })();
+        let shownDb: number | null = null;
+        (function tick() { const db = master.get(); if (db !== shownDb) { shownDb = db; s.set(db); } requestAnimationFrame(tick); })();
     }
 
     // ---- Запись ● (крайняя слева): видна, только когда в «Дорожках» есть активный слой;
     // клик — начать запись, повторный — остановить (луп сохраняется и играет) ----
-    if (hooks.record) {
+    const record = hooks.record;
+    if (record) {
         const rec = document.createElement('button');
         rec.type = 'button'; rec.className = 'tb-rec'; rec.hidden = true;
         rec.title = 'Записать: ударьте по пэдам. Ещё раз — остановить';
         rec.setAttribute('aria-label', 'Записать');
         rec.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg>';
-        rec.addEventListener('click', () => hooks.record.toggle());
+        rec.addEventListener('click', () => { void record.toggle(); });
         const recSep = sep(); // разделитель живёт вместе с кнопкой: нет кнопки — нет и его
         row.prepend(rec, recSep);
-        let shown = null;
+        let shownKey: string | null = null;
         (function tick() {
-            const s = hooks.record.get();
+            const s = record.get();
             const key = (s.visible ? 'v' : '-') + (s.recording ? 'r' : '-');
-            if (key !== shown) {
-                shown = key;
+            if (key !== shownKey) {
+                shownKey = key;
                 rec.hidden = !s.visible; recSep.hidden = !s.visible;
                 rec.classList.toggle('on', !!s.recording);
                 rec.setAttribute('aria-pressed', String(!!s.recording));

@@ -2,6 +2,8 @@
 // Модель описывает барабанный луп блоком ```loop { bpm, bars, hits:[{pad, beat, velocity}] }```
 // и он сразу применяется к слою. Ключ API хранится только на dev-сервере (server/ai-plugin.js).
 import { PADS } from './drums';
+import { BPM_MIN, BPM_MAX } from './domain/tempo';
+import type { LoopSpec } from './domain/hit';
 
 const API = (import.meta.env.BASE_URL || '/') + 'api/ai';
 const MAX_TOKENS = 4096;
@@ -27,10 +29,7 @@ const SYSTEM = `Ты — драм-машина в приложении Midiano. 
 const css = `
 .ai-view{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;font:500 13px -apple-system,Arial,sans-serif}
 /* Тело панели задаёт всем детям flex:0 0 auto — переписываем, чтобы диалог занял всё свободное место */
-/* Тело панели задаёт всем детям flex:0 0 auto — переписываем, чтобы диалог занял всё свободное место */
-.ui-panel-body > .ai-view:not(.ai-head){flex:1 1 auto;min-height:0}
-/* Шапка с «← Назад» остаётся видимой, когда тело панели прокручивается */
-.ui-panel-body > .ai-head{position:sticky;top:-8px;z-index:2;background:var(--bg-panel);padding-top:8px}
+.ui-panel-body > .ai-view{flex:1 1 auto;min-height:0}
 .ai-view[hidden]{display:none}
 /* Шестерёнка настроек лупа в шапке «Дорожек» и её поповер */
 .ui-gear{flex:0 0 auto;width:26px;height:26px;margin-left:auto;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:15px;line-height:1;cursor:pointer;transition:background 150ms,color 150ms}
@@ -47,13 +46,15 @@ const css = `
 .ui-gear-pop[hidden]{display:none}
 /* В режиме чата прячем только кнопки списка; сам список показывает обсуждаемый и активный слой */
 .ui-chat-mode > .ui-layer-btns{display:none !important}
-.ai-head{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;margin-bottom:8px;flex:0 0 auto}
+/* Шапка чата («← Назад» + название лупа) встраивается в голову панели «Дорожки»: в режиме чата
+   она заменяет заголовок «Дорожки», ⚙ и «остров» настроек; в теле остаются строки лупов и диалог */
+.ui-panel.ui-chat-mode .ui-panel-head > span,.ui-panel.ui-chat-mode .ui-gear,.ui-panel.ui-chat-mode .ui-island-wrap{display:none !important}
+.ai-head{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;flex:1 1 auto;min-width:0}
 .ai-back{flex:0 0 auto;white-space:nowrap;height:30px;padding:0 12px 0 8px;border:0;border-radius:8px;background:var(--bg-control,#171a21);color:var(--text,#e6e8ef);cursor:pointer;
   font:600 13px -apple-system,Arial,sans-serif;display:inline-flex;align-items:center;gap:6px}
 .ai-back:hover{background:var(--bg-hover,#1a1d26)}
 .ai-head-text{min-width:0;flex:1}
-.ai-head-title{font-weight:600;font-size:13px}
-.ai-head-sub{color:var(--muted,#8b8f9c);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai-head-title{font-weight:600;font-size:13px;letter-spacing:normal;text-transform:none;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* Сообщения — как в Telegram: пузыри с хвостиком, свои справа (цвет), собеседник слева (тёмный) */
 /* Переписка занимает всё свободное место панели, сообщения прижаты к низу (как в мессенджере), поле ввода — под ней */
@@ -88,7 +89,6 @@ const css = `
 .ai-hint{margin-top:6px;color:var(--muted,#8b8f9c);font-size:11px}
 `;
 
-type LoopSpec = { bpm: number; bars: number; hits: { pad: number; beat: number; velocity: number }[]; name?: string };
 type Msg = { role: 'user' | 'assistant'; content: string };
 
 let log: HTMLElement;
@@ -118,9 +118,9 @@ function parseLoop(text: string): LoopSpec | null {
     const m = text.match(/```loop\s*([\s\S]*?)```/);
     if (!m) return null;
     try {
-        const j = JSON.parse(m[1]);
+        const j: { bpm: number; bars: number; hits: { pad: number; beat: number; velocity: number }[]; name?: string } = JSON.parse(m[1]);
         const bpm = Number(j.bpm), bars = Number(j.bars);
-        if (!(bpm >= 40 && bpm <= 500) || !(Number.isInteger(bars) && bars >= 1 && bars <= 4) || !Array.isArray(j.hits)) return null;
+        if (!(bpm >= BPM_MIN && bpm <= BPM_MAX) || !(Number.isInteger(bars) && bars >= 1 && bars <= 4) || !Array.isArray(j.hits)) return null;
         const hits = j.hits
             .map((h) => ({ pad: Math.round(Number(h.pad)), beat: Number(h.beat), velocity: Number(h.velocity) }))
             .filter((h) => Number.isInteger(h.pad) && h.pad >= 0 && h.pad < PADS.length && h.beat >= 0 && h.beat < bars * 4)
@@ -130,25 +130,37 @@ function parseLoop(text: string): LoopSpec | null {
     } catch { return null; }
 }
 
-function addMsg(text: string, who: 'user' | 'bot', err = false): HTMLElement {
+function msgEl(text: string, who: 'user' | 'bot', err = false): HTMLElement {
     const d = document.createElement('div');
     d.className = `ai-msg ai-${who}${err ? ' ai-err' : ''}`;
     d.textContent = text;
+    return d;
+}
+function addMsg(text: string, who: 'user' | 'bot', err = false): HTMLElement {
+    const d = msgEl(text, who, err);
     log.append(d); log.scrollTop = log.scrollHeight;
     return d;
 }
+// Пользователь у низа переписки — тогда во время стриминга держим его там; если листает выше — скролл не дёргаем
+const atBottom = () => log.scrollHeight - log.scrollTop - log.clientHeight < 32;
 
 function setBusy(b: boolean) {
     busy = b; sendBtn.disabled = b; sendBtn.innerHTML = ICON; sendBtn.classList.toggle('ai-busy', b);
     input.disabled = b;
 }
 
-/** Чат как режим панели «Дорожки»: el встраивается в тело панели вместо списка, «← Назад» вызывает onBack. */
-export function createAiChat(onBack: () => void) {
+type ChatLayerId = number | string;
+type AiChatEvents = {
+    onBack: () => void;
+    onOpen: (layerId: ChatLayerId) => void;
+};
+
+/** Чат как режим панели «Дорожки»: main встраивается в тело панели, head («← Назад» + название лупа) — в её шапку. */
+export function createAiChat({ onBack, onOpen }: AiChatEvents) {
     if (!document.getElementById('ai-chat-css')) { const st = document.createElement('style'); st.id = 'ai-chat-css'; st.textContent = css; document.head.append(st); }
-    // Голова («← Назад») и тело — отдельные узлы: слои кладут строки лупов между ними
+    // Голова («← Назад» + название лупа) и тело — отдельные узлы: голова лежит в шапке панели, тело — под строками лупов
     const head = document.createElement('div'); head.className = 'ai-view ai-head'; head.hidden = true;
-    head.innerHTML = `<button class="ai-back" type="button">← Назад</button><div class="ai-head-text"><div class="ai-head-title">ИИ-чат</div><div class="ai-head-sub"></div></div>`;
+    head.innerHTML = `<button class="ai-back" type="button">← Назад</button><div class="ai-head-text"><div class="ai-head-title"></div></div>`;
     const root = document.createElement('div'); root.className = 'ai-view'; root.hidden = true;
     root.innerHTML = `
       <div class="ai-log"></div>
@@ -158,7 +170,7 @@ export function createAiChat(onBack: () => void) {
     log = root.querySelector('.ai-log')!;
     input = root.querySelector('textarea')!;
     sendBtn = root.querySelector('.ai-send')!;
-    const sub = head.querySelector('.ai-head-sub') as HTMLElement;
+    const title = head.querySelector('.ai-head-title') as HTMLElement;
     input.addEventListener('input', fit);
     head.querySelector('.ai-back')!.addEventListener('click', onBack);
     sendBtn.addEventListener('click', submit);
@@ -166,24 +178,28 @@ export function createAiChat(onBack: () => void) {
     return {
         head, main: root,
         /** Показать чат для слоя. applyLoop вызывается с распарсенным лупом. */
-        open(layerInfo: { id: number | string; name: string; loop?: () => LoopSpec | null }, applyLoop: (l: LoopSpec) => void) {
+        open(layerInfo: { id: ChatLayerId; name: string; loop?: () => LoopSpec | null }, applyLoop: (l: LoopSpec) => void) {
             onApply = applyLoop;
             getLoop = layerInfo.loop || null;
-            sub.textContent = `Слой: ${layerInfo.name}`;
+            title.textContent = layerInfo.name;
             head.hidden = false; root.hidden = false;
             log.replaceChildren();
             // Возвращаемся в слой — продолжаем прошлый диалог, а не начинаем с нуля
             storeKey = `midiano-ai-chat:${layerInfo.id}`;
             history = loadHistory(storeKey);
+            // Вся история — одним фрагментом и одна прокрутка: по узлу за раз это дало бы десятки принудительных layout при открытии
+            const frag = document.createDocumentFragment();
             for (const m of history) {
-                if (m.role === 'user') addMsg(m.content, 'user');
-                else { const t = visible(m.content); if (t) addMsg(t, 'bot'); const sp = parseLoop(m.content); if (sp) addApplied(sp); }
+                if (m.role === 'user') frag.append(msgEl(m.content, 'user'));
+                else { const t = visible(m.content); if (t) frag.append(msgEl(t, 'bot')); const sp = parseLoop(m.content); if (sp) addApplied(sp, frag); }
             }
+            log.append(frag);
+            onOpen(layerInfo.id);
             log.scrollTop = log.scrollHeight;
             input.focus();
         },
-        // Имя слоя в шапке — обновляется, когда ИИ переименовал слой после применения лупа
-        setName(name: string) { head.querySelector('.ai-head-sub').textContent = 'Слой: ' + name; },
+        // Название лупа в шапке — обновляется, когда ИИ переименовал слой после применения лупа
+        setName(name: string) { title.textContent = name; },
         close() { head.hidden = true; root.hidden = true; },
     };
 }
@@ -195,8 +211,18 @@ async function submit() {
     addMsg(text, 'user');
     history.push({ role: 'user', content: text });
     const bot = addMsg('', 'bot');
+    // Текст ответа — один живой узел: textContent на каждом чанке пересоздавал узел и заставлял браузер заново раскладывать пузырь
+    const botText = document.createTextNode(''); bot.append(botText);
     setBusy(true);
     let full = '';
+    // Обновление DOM — не чаще раза в кадр: SSE-дельты приходят пачками, и «запись → scrollHeight → запись» на каждой давал layout-thrashing
+    let dirty = false, raf = 0;
+    const paint = () => {
+        raf = 0; if (!dirty) return; dirty = false;
+        const stick = atBottom(); // читаем до записи, чтобы не было forced-layout после изменения
+        botText.nodeValue = visible(full) || (full ? '…' : '');
+        if (stick) log.scrollTop = log.scrollHeight;
+    };
     try {
         const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' },
             body: JSON.stringify({ system: SYSTEM + loopDesc(), max_tokens: MAX_TOKENS, messages: history }) });
@@ -211,12 +237,14 @@ async function submit() {
             for (const p of parts) {
                 for (const line of p.split('\n')) {
                     if (!line.startsWith('data:')) continue;
-                    try { const ev = JSON.parse(line.slice(5)); if (ev.type === 'content_block_delta' && ev.delta?.text) full += ev.delta.text; } catch { /* не JSON — пропускаем */ }
+                    try { const ev = JSON.parse(line.slice(5)); if (ev.type === 'content_block_delta' && ev.delta?.text) { full += ev.delta.text; dirty = true; } } catch { /* не JSON — пропускаем */ }
                 }
             }
-            bot.textContent = visible(full) || (full ? '…' : ''); log.scrollTop = log.scrollHeight;
+            if (dirty && !raf) raf = requestAnimationFrame(paint);
         }
+        cancelAnimationFrame(raf); raf = 0; paint();
     } catch (e) {
+        cancelAnimationFrame(raf); raf = 0;
         bot.classList.add('ai-err'); bot.textContent = `Ошибка: ${(e as Error).message}`;
         history.pop(); // неудавшийся запрос не мешает повторить
         setBusy(false); return;
@@ -224,6 +252,8 @@ async function submit() {
     // Блок loop не показываем в чате — он уже применён
     if (visible(full)) bot.textContent = visible(full); else bot.remove(); // ответ только лупом — пустой пузырь не нужен
     history.push({ role: 'assistant', content: full });
+    // В памяти держим те же 20, что уходят в localStorage: иначе в долгой сессии контекст в запросе растёт без лимита
+    history = history.slice(-20);
     saveHistory();
     const spec = parseLoop(full);
     // Модель не всегда присылает name — тогда слой называем по запросу пользователя («фанк 100»)
@@ -237,7 +267,7 @@ async function submit() {
 // «1 удар / 2 удара / 5 ударов», «1 такт / 2 такта»
 const plural = (n: number, one: string, few: string, many: string) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) ? few : many; };
 
-function addApplied(spec: LoopSpec) {
+function addApplied(spec: LoopSpec, parent: ParentNode = log) {
     const ok = document.createElement('div'); ok.className = 'ai-applied';
     const top = document.createElement('div'); top.className = 'ai-applied-top';
     const ico = document.createElement('span'); ico.className = 'ai-applied-ico'; ico.textContent = '✓';
@@ -247,5 +277,5 @@ function addApplied(spec: LoopSpec) {
         const tag = document.createElement('span'); tag.className = 'ai-applied-tag'; tag.textContent = t; tags.append(tag);
     }
     ok.append(top, tags);
-    log.append(ok);
+    parent.append(ok);
 }

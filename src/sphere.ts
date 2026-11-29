@@ -62,8 +62,8 @@ const uniforms = {
 // Создание 3D объекта
 const mat = new THREE.ShaderMaterial({
   uniforms,
-  vertexShader: document.getElementById('vertexshader').textContent,
-  fragmentShader: document.getElementById('fragmentshader').textContent,
+  vertexShader: document.getElementById('vertexshader')!.textContent,
+  fragmentShader: document.getElementById('fragmentshader')!.textContent,
   wireframe: true
 });
 
@@ -102,7 +102,7 @@ window.addEventListener('resize', () => {
 });
 
 
-function getAverageFrequency(frequencyData, threshold = -100) {
+function getAverageFrequency(frequencyData: ArrayLike<number>, threshold = -100): number {
     let sum = 0;
     let count = 0;
     
@@ -116,7 +116,7 @@ function getAverageFrequency(frequencyData, threshold = -100) {
     return count > 0 ? sum / count : 0;
 }
 
-export const setupAnalyser = (next) => {
+export const setupAnalyser = (next: { getValue: () => ArrayLike<number> }) => {
 
     analyser.getFrequency = () => {
         const average = getAverageFrequency(next.getValue());

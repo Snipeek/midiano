@@ -1,4 +1,4 @@
-const enharmonicMap = {
+const enharmonicMap: Record<string, string> = {
   'A#': 'Bb',
   'C#': 'Db',
   'D#': 'Eb',
@@ -6,10 +6,10 @@ const enharmonicMap = {
   'G#': 'Ab'
 };
 
-export const getEnharmonicNote = (note) => {
+export const getEnharmonicNote = (note: string): string => {
     if (note.length === 2) return note;
 
-    const a = note[0] + note[1], b = note[note.length - 1];
+    const a = note[0] + note[1], b = note.slice(2);
 
     for (const key in enharmonicMap) {
         if (a === key)

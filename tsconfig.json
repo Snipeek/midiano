@@ -6,7 +6,7 @@
     "module": "ESNext",
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "skipLibCheck": true,
-    "types": ["dom", "vite-plugin-glsl/ext"],
+    "types": [],
     "jsx": "react",
 
     /* Bundler mode */

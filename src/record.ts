@@ -1,15 +1,17 @@
 import { Destination, context } from 'tone';
 
-let mediaStreamDest, recorder, ownedTracks = [], keepAlive = null;
-const stopKeepAlive = () => { try { keepAlive?.stop(); } catch (e) { /* уже остановлен */ } keepAlive = null; };
+export type RecordOpts = { screen?: boolean; cameraStream?: MediaStream };
+
+let mediaStreamDest: MediaStreamAudioDestinationNode | undefined, recorder: MediaRecorder | undefined, ownedTracks: MediaStreamTrack[] = [], keepAlive: OscillatorNode | null = null;
+const stopKeepAlive = (): void => { try { keepAlive?.stop(); } catch (e) { /* уже остановлен */ } keepAlive = null; };
 
 export const record = {
     // opts.screen: true — захват экрана; false — камера (cameraStream), а без неё — только звук Tone
-    start: async (opts = {}) => {
+    start: async (opts: RecordOpts = {}): Promise<boolean> => {
       const screen = opts.screen !== false;
       try {
         // 1. Видео: экран или камера
-        let videoTracks = [];
+        let videoTracks: MediaStreamTrack[] = [];
         ownedTracks = [];
         if (screen) {
           // Звук НЕ запрашиваем у экрана: Tone пишется напрямую через WebAudio (mediaStreamDest ниже),
@@ -68,8 +70,8 @@ export const record = {
           ...(audioOnly ? {} : { videoBitsPerSecond: 2500000 })
         });
 
-        const chunks = [];
-        recorder.ondataavailable = e => chunks.push(e.data);
+        const chunks: Blob[] = [];
+        recorder.ondataavailable = (e: BlobEvent) => chunks.push(e.data);
         recorder.onstop = () => {
           const blob = new Blob(chunks, { type: mimeType });
           const url = URL.createObjectURL(blob);
@@ -92,7 +94,7 @@ export const record = {
       }
     },
 
-    stop: () => {
+    stop: (): void => {
       stopKeepAlive();
       if (recorder && recorder.state !== 'inactive') {
         recorder.stop();

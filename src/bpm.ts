@@ -1,12 +1,14 @@
 // Глобальные переменные для расчета BPM
 let lastValidHitTime = 0;
-const bpmHistory = [];
-const activeNotes = new Set();
+const bpmHistory: number[] = [];
+const activeNotes = new Set<string>();
 const MAX_HISTORY = 10;
 const MIN_BEAT_INTERVAL = 50; // Минимальный интервал между ударами (мс)
 
+export type BpmConfig = { currentBPM: number; averageBPM?: number };
+
 // Функция для обновления BPM
-export function updateBPM(config, noteKey) {
+export function updateBPM(config: BpmConfig, noteKey: string): void {
     const now = Date.now();
   
     // Добавляем ноту в активные

@@ -1,8 +1,9 @@
-import { MembraneSynth, Transport, Destination } from 'tone';
+import { MembraneSynth, Transport } from 'tone';
+import { BPM_DEFAULT } from './domain/tempo';
 
 export const metronomeConfig = {
   on: false,
-  bpm: 90,
+  bpm: BPM_DEFAULT,
   beatsPerBar: 4,      // первая доля такта — акцент
   volume: -6,          // dB
 };
@@ -20,15 +21,15 @@ const click = new MembraneSynth({
 }).toDestination();
 
 let beat = 0;
-let eventId = null;
+let eventId: number | null = null;
 
-function applySettings() {
+function applySettings(): void {
   Transport.bpm.value = metronomeConfig.bpm;
   accent.volume.value = metronomeConfig.volume + 4;
   click.volume.value = metronomeConfig.volume;
 }
 
-export function setMetronome(on) {
+export function setMetronome(on: boolean): void {
   metronomeConfig.on = on;
   applySettings();
   if (on) {
@@ -47,6 +48,6 @@ export function setMetronome(on) {
   }
 }
 
-export function updateMetronome() {
+export function updateMetronome(): void {
   applySettings();
 }
