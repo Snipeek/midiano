@@ -1,0 +1,884 @@
+{
+  "license": "CC0-1.0",
+  "files": {
+    "drums/freepats-electronic/clap.mp3": {
+      "archive": "https://freepats.zenvoid.org/Percussion/SynthesizerPercussion/SynthesizerPercussion-SFZ-20220718.7z",
+      "files": [
+        "Clap01.wav"
+      ]
+    },
+    "drums/freepats-electronic/crash.mp3": {
+      "archive": "https://freepats.zenvoid.org/Percussion/SynthesizerPercussion/SynthesizerPercussion-SFZ-20220718.7z",
+      "files": [
+        "Cymbal01-01.wav"
+      ]
+    },
+    "drums/freepats-electronic/hat-open.mp3": {
+      "archive": "https://freepats.zenvoid.org/Percussion/SynthesizerPercussion/SynthesizerPercussion-SFZ-20220718.7z",
+      "files": [
+        "OpenHiHat02-01.wav"
+      ]
+    },
+    "drums/freepats-electronic/hihat.mp3": {
+      "archive": "https://freepats.zenvoid.org/Percussion/SynthesizerPercussion/SynthesizerPercussion-SFZ-20220718.7z",
+      "files": [
+        "ClosedHiHat01-01.wav"
+      ]
+    },
+    "drums/freepats-electronic/kick.mp3": {
+      "archive": "https://freepats.zenvoid.org/Percussion/SynthesizerPercussion/SynthesizerPercussion-SFZ-20220718.7z",
+      "files": [
+        "Kick04.wav"
+      ]
+    },
+    "drums/freepats-electronic/snare.mp3": {
+      "archive": "https://freepats.zenvoid.org/Percussion/SynthesizerPercussion/SynthesizerPercussion-SFZ-20220718.7z",
+      "files": [
+        "Snare09.wav"
+      ]
+    },
+    "drums/freepats-electronic/tom1.mp3": {
+      "archive": "https://freepats.zenvoid.org/Percussion/SynthesizerPercussion/SynthesizerPercussion-SFZ-20220718.7z",
+      "files": [
+        "HighTom02-01.wav"
+      ]
+    },
+    "drums/freepats-electronic/tom2.mp3": {
+      "archive": "https://freepats.zenvoid.org/Percussion/SynthesizerPercussion/SynthesizerPercussion-SFZ-20220718.7z",
+      "files": [
+        "LowTom02-01.wav"
+      ]
+    },
+    "drums/phazite-808/clap.mp3": "https://raw.githubusercontent.com/august-byrne/phazite-sounds/bd71faf5035e8aa278ebfe3f4dc68804ae7bc5ca/pack/Drums/Claps/Clap%20Analog.flac",
+    "drums/phazite-808/crash.mp3": "https://raw.githubusercontent.com/august-byrne/phazite-sounds/bd71faf5035e8aa278ebfe3f4dc68804ae7bc5ca/pack/Drums/Cymbals/Crash%20Electronic.flac",
+    "drums/phazite-808/hat-open.mp3": "https://raw.githubusercontent.com/august-byrne/phazite-sounds/bd71faf5035e8aa278ebfe3f4dc68804ae7bc5ca/pack/Drums/Hats/Hat%20Open%20Analog.flac",
+    "drums/phazite-808/hihat.mp3": "https://raw.githubusercontent.com/august-byrne/phazite-sounds/bd71faf5035e8aa278ebfe3f4dc68804ae7bc5ca/pack/Drums/Hats/Hat%20Closed%20Analog.flac",
+    "drums/phazite-808/kick.mp3": "https://raw.githubusercontent.com/august-byrne/phazite-sounds/bd71faf5035e8aa278ebfe3f4dc68804ae7bc5ca/pack/808s/808%20Punchy%20C.flac",
+    "drums/phazite-808/snare.mp3": "https://raw.githubusercontent.com/august-byrne/phazite-sounds/bd71faf5035e8aa278ebfe3f4dc68804ae7bc5ca/pack/Drums/Snares/Snare%20Analog.flac",
+    "drums/phazite-808/tom1.mp3": "https://raw.githubusercontent.com/august-byrne/phazite-sounds/bd71faf5035e8aa278ebfe3f4dc68804ae7bc5ca/pack/Drums/Toms/Tom%20Electronic.flac",
+    "drums/phazite-808/tom2.mp3": "https://raw.githubusercontent.com/august-byrne/phazite-sounds/bd71faf5035e8aa278ebfe3f4dc68804ae7bc5ca/pack/Drums/Percussion/Cowbell%20Analog.flac",
+    "drums/phazite-acoustic/clap.mp3": "https://raw.githubusercontent.com/august-byrne/phazite-sounds/bd71faf5035e8aa278ebfe3f4dc68804ae7bc5ca/pack/Drums/Claps/Clap%20Hand.flac",
+    "drums/phazite-acoustic/crash.mp3": "https://raw.githubusercontent.com/august-byrne/phazite-sounds/bd71faf5035e8aa278ebfe3f4dc68804ae7bc5ca/pack/Drums/Cymbals/Crash.flac",
+    "drums/phazite-acoustic/hat-open.mp3": "https://raw.githubusercontent.com/august-byrne/phazite-sounds/bd71faf5035e8aa278ebfe3f4dc68804ae7bc5ca/pack/Drums/Hats/Hat%20Open%20Acoustic.flac",
+    "drums/phazite-acoustic/hihat.mp3": "https://raw.githubusercontent.com/august-byrne/phazite-sounds/bd71faf5035e8aa278ebfe3f4dc68804ae7bc5ca/pack/Drums/Hats/Hat%20Closed%20Acoustic.flac",
+    "drums/phazite-acoustic/kick.mp3": "https://raw.githubusercontent.com/august-byrne/phazite-sounds/bd71faf5035e8aa278ebfe3f4dc68804ae7bc5ca/pack/Drums/Kicks/Kick%20Acoustic.flac",
+    "drums/phazite-acoustic/snare.mp3": "https://raw.githubusercontent.com/august-byrne/phazite-sounds/bd71faf5035e8aa278ebfe3f4dc68804ae7bc5ca/pack/Drums/Snares/Snare%20Acoustic.flac",
+    "drums/phazite-acoustic/tom1.mp3": "https://raw.githubusercontent.com/august-byrne/phazite-sounds/bd71faf5035e8aa278ebfe3f4dc68804ae7bc5ca/pack/Drums/Toms/Tom%20High.flac",
+    "drums/phazite-acoustic/tom2.mp3": "https://raw.githubusercontent.com/august-byrne/phazite-sounds/bd71faf5035e8aa278ebfe3f4dc68804ae7bc5ca/pack/Drums/Toms/Tom%20Floor.flac",
+    "sounds/open/FreePats/bowed-pad/C2.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-bowed/releases/download/2019-07-19/SynthPadBowed-SFZ+FLAC-20190719.7z",
+      "files": [
+        "C2L.flac",
+        "C2R.flac"
+      ]
+    },
+    "sounds/open/FreePats/bowed-pad/C3.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-bowed/releases/download/2019-07-19/SynthPadBowed-SFZ+FLAC-20190719.7z",
+      "files": [
+        "C3L.flac",
+        "C3R.flac"
+      ]
+    },
+    "sounds/open/FreePats/bowed-pad/C4.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-bowed/releases/download/2019-07-19/SynthPadBowed-SFZ+FLAC-20190719.7z",
+      "files": [
+        "C4L.flac",
+        "C4R.flac"
+      ]
+    },
+    "sounds/open/FreePats/bowed-pad/C5.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-bowed/releases/download/2019-07-19/SynthPadBowed-SFZ+FLAC-20190719.7z",
+      "files": [
+        "C5L.flac",
+        "C5R.flac"
+      ]
+    },
+    "sounds/open/FreePats/bowed-pad/C6.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-bowed/releases/download/2019-07-19/SynthPadBowed-SFZ+FLAC-20190719.7z",
+      "files": [
+        "C6L.flac",
+        "C6R.flac"
+      ]
+    },
+    "sounds/open/FreePats/bowed-pad/C7.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-bowed/releases/download/2019-07-19/SynthPadBowed-SFZ+FLAC-20190719.7z",
+      "files": [
+        "C7L.flac",
+        "C7R.flac"
+      ]
+    },
+    "sounds/open/FreePats/bowed-pad/E2.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-bowed/releases/download/2019-07-19/SynthPadBowed-SFZ+FLAC-20190719.7z",
+      "files": [
+        "E2L.flac",
+        "E2R.flac"
+      ]
+    },
+    "sounds/open/FreePats/bowed-pad/E3.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-bowed/releases/download/2019-07-19/SynthPadBowed-SFZ+FLAC-20190719.7z",
+      "files": [
+        "E3L.flac",
+        "E3R.flac"
+      ]
+    },
+    "sounds/open/FreePats/bowed-pad/E4.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-bowed/releases/download/2019-07-19/SynthPadBowed-SFZ+FLAC-20190719.7z",
+      "files": [
+        "E4L.flac",
+        "E4R.flac"
+      ]
+    },
+    "sounds/open/FreePats/bowed-pad/E5.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-bowed/releases/download/2019-07-19/SynthPadBowed-SFZ+FLAC-20190719.7z",
+      "files": [
+        "E5L.flac",
+        "E5R.flac"
+      ]
+    },
+    "sounds/open/FreePats/bowed-pad/E6.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-bowed/releases/download/2019-07-19/SynthPadBowed-SFZ+FLAC-20190719.7z",
+      "files": [
+        "E6L.flac",
+        "E6R.flac"
+      ]
+    },
+    "sounds/open/FreePats/choir-pad/C2.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-choir/releases/download/2020-05-16/SynthPadChoir-SFZ+FLAC-20200516.7z",
+      "files": [
+        "C2.flac"
+      ]
+    },
+    "sounds/open/FreePats/choir-pad/C3.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-choir/releases/download/2020-05-16/SynthPadChoir-SFZ+FLAC-20200516.7z",
+      "files": [
+        "C3.flac"
+      ]
+    },
+    "sounds/open/FreePats/choir-pad/C4.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-choir/releases/download/2020-05-16/SynthPadChoir-SFZ+FLAC-20200516.7z",
+      "files": [
+        "C4.flac"
+      ]
+    },
+    "sounds/open/FreePats/choir-pad/C5.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-choir/releases/download/2020-05-16/SynthPadChoir-SFZ+FLAC-20200516.7z",
+      "files": [
+        "C5.flac"
+      ]
+    },
+    "sounds/open/FreePats/choir-pad/C6.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-choir/releases/download/2020-05-16/SynthPadChoir-SFZ+FLAC-20200516.7z",
+      "files": [
+        "C6.flac"
+      ]
+    },
+    "sounds/open/FreePats/choir-pad/C7.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-choir/releases/download/2020-05-16/SynthPadChoir-SFZ+FLAC-20200516.7z",
+      "files": [
+        "C7.flac"
+      ]
+    },
+    "sounds/open/FreePats/choir-pad/Fs2.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-choir/releases/download/2020-05-16/SynthPadChoir-SFZ+FLAC-20200516.7z",
+      "files": [
+        "F#2.flac"
+      ]
+    },
+    "sounds/open/FreePats/choir-pad/Fs3.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-choir/releases/download/2020-05-16/SynthPadChoir-SFZ+FLAC-20200516.7z",
+      "files": [
+        "F#3.flac"
+      ]
+    },
+    "sounds/open/FreePats/choir-pad/Fs4.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-choir/releases/download/2020-05-16/SynthPadChoir-SFZ+FLAC-20200516.7z",
+      "files": [
+        "F#4.flac"
+      ]
+    },
+    "sounds/open/FreePats/choir-pad/Fs5.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-choir/releases/download/2020-05-16/SynthPadChoir-SFZ+FLAC-20200516.7z",
+      "files": [
+        "F#5.flac"
+      ]
+    },
+    "sounds/open/FreePats/choir-pad/Fs6.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-choir/releases/download/2020-05-16/SynthPadChoir-SFZ+FLAC-20200516.7z",
+      "files": [
+        "F#6.flac"
+      ]
+    },
+    "sounds/open/FreePats/choir-pad/Fs7.mp3": {
+      "archive": "https://github.com/freepats/synth-pad-choir/releases/download/2020-05-16/SynthPadChoir-SFZ+FLAC-20200516.7z",
+      "files": [
+        "F#7.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/soft/A2.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "A2_mf1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/soft/A6.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "A6_mf1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/soft/B1.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "B1_mf1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/soft/B3.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "B3_mf1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/soft/B5.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "B5_mf1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/soft/B6.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "B6_mf1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/soft/D4.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "D4_mf1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/soft/D6.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "D6_mf1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/soft/E3.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "E3_mf1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/soft/E5.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "E5_mf1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/soft/F4.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "F4_mf1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/soft/F6.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "F6_mf1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/soft/G3.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "G3_mf1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/soft/G5.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "G5_mf1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/A2.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "A2_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/A6.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "A6_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/B1.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "B1_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/B3.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "B3_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/B5.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "B5_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/B6.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "B6_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/C5.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "C5_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/D2.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "D2_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/D6.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "D6_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/D7.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "D7_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/E1.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "E1_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/E3.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "E3_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/E5.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "E5_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/F2.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "F2_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/F4.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "F4_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/F6.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "F6_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/F7.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "F7_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/G1.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "G1_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/G3.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "G3_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/concert-harp/strong/G5.mp3": {
+      "archive": "https://freepats.zenvoid.org/OrchestralStrings/ConcertHarp/ConcertHarp-SFZ+FLAC-20200702.tar.gz",
+      "files": [
+        "G5_f1.flac"
+      ]
+    },
+    "sounds/open/FreePats/new-age-pad/C2.mp3": {
+      "archive": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+FLAC-20190730.7z",
+      "files": [
+        "C2.flac"
+      ]
+    },
+    "sounds/open/FreePats/new-age-pad/C3.mp3": {
+      "archive": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+FLAC-20190730.7z",
+      "files": [
+        "C3.flac"
+      ]
+    },
+    "sounds/open/FreePats/new-age-pad/C4.mp3": {
+      "archive": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+FLAC-20190730.7z",
+      "files": [
+        "C4.flac"
+      ]
+    },
+    "sounds/open/FreePats/new-age-pad/C5.mp3": {
+      "archive": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+FLAC-20190730.7z",
+      "files": [
+        "C5.flac"
+      ]
+    },
+    "sounds/open/FreePats/new-age-pad/C6.mp3": {
+      "archive": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+FLAC-20190730.7z",
+      "files": [
+        "C6.flac"
+      ]
+    },
+    "sounds/open/FreePats/new-age-pad/C7.mp3": {
+      "archive": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+FLAC-20190730.7z",
+      "files": [
+        "C7.flac"
+      ]
+    },
+    "sounds/open/FreePats/new-age-pad/E2.mp3": {
+      "archive": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+FLAC-20190730.7z",
+      "files": [
+        "E2.flac"
+      ]
+    },
+    "sounds/open/FreePats/new-age-pad/E3.mp3": {
+      "archive": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+FLAC-20190730.7z",
+      "files": [
+        "E3.flac"
+      ]
+    },
+    "sounds/open/FreePats/new-age-pad/E4.mp3": {
+      "archive": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+FLAC-20190730.7z",
+      "files": [
+        "E4.flac"
+      ]
+    },
+    "sounds/open/FreePats/new-age-pad/E5.mp3": {
+      "archive": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+FLAC-20190730.7z",
+      "files": [
+        "E5.flac"
+      ]
+    },
+    "sounds/open/FreePats/new-age-pad/E6.mp3": {
+      "archive": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+FLAC-20190730.7z",
+      "files": [
+        "E6.flac"
+      ]
+    },
+    "sounds/open/FreePats/new-age-pad/Gs2.mp3": {
+      "archive": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+FLAC-20190730.7z",
+      "files": [
+        "G#2.flac"
+      ]
+    },
+    "sounds/open/FreePats/new-age-pad/Gs3.mp3": {
+      "archive": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+FLAC-20190730.7z",
+      "files": [
+        "G#3.flac"
+      ]
+    },
+    "sounds/open/FreePats/new-age-pad/Gs4.mp3": {
+      "archive": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+FLAC-20190730.7z",
+      "files": [
+        "G#4.flac"
+      ]
+    },
+    "sounds/open/FreePats/new-age-pad/Gs5.mp3": {
+      "archive": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+FLAC-20190730.7z",
+      "files": [
+        "G#5.flac"
+      ]
+    },
+    "sounds/open/FreePats/new-age-pad/Gs6.mp3": {
+      "archive": "https://github.com/freepats/new-age/releases/download/2019-07-30/NewAge-SFZ+FLAC-20190730.7z",
+      "files": [
+        "G#6.flac"
+      ]
+    },
+    "sounds/open/FreePats/sweep-pad/C2.mp3": {
+      "archive": "https://github.com/freepats/sweep-pad/releases/download/2019-08-13/SweepPad-SFZ+FLAC-20190813.7z",
+      "files": [
+        "C2.flac"
+      ]
+    },
+    "sounds/open/FreePats/sweep-pad/C3.mp3": {
+      "archive": "https://github.com/freepats/sweep-pad/releases/download/2019-08-13/SweepPad-SFZ+FLAC-20190813.7z",
+      "files": [
+        "C3.flac"
+      ]
+    },
+    "sounds/open/FreePats/sweep-pad/C4.mp3": {
+      "archive": "https://github.com/freepats/sweep-pad/releases/download/2019-08-13/SweepPad-SFZ+FLAC-20190813.7z",
+      "files": [
+        "C4.flac"
+      ]
+    },
+    "sounds/open/FreePats/sweep-pad/C5.mp3": {
+      "archive": "https://github.com/freepats/sweep-pad/releases/download/2019-08-13/SweepPad-SFZ+FLAC-20190813.7z",
+      "files": [
+        "C5.flac"
+      ]
+    },
+    "sounds/open/FreePats/sweep-pad/C6.mp3": {
+      "archive": "https://github.com/freepats/sweep-pad/releases/download/2019-08-13/SweepPad-SFZ+FLAC-20190813.7z",
+      "files": [
+        "C6.flac"
+      ]
+    },
+    "sounds/open/FreePats/sweep-pad/E2.mp3": {
+      "archive": "https://github.com/freepats/sweep-pad/releases/download/2019-08-13/SweepPad-SFZ+FLAC-20190813.7z",
+      "files": [
+        "E2.flac"
+      ]
+    },
+    "sounds/open/FreePats/sweep-pad/E3.mp3": {
+      "archive": "https://github.com/freepats/sweep-pad/releases/download/2019-08-13/SweepPad-SFZ+FLAC-20190813.7z",
+      "files": [
+        "E3.flac"
+      ]
+    },
+    "sounds/open/FreePats/sweep-pad/E4.mp3": {
+      "archive": "https://github.com/freepats/sweep-pad/releases/download/2019-08-13/SweepPad-SFZ+FLAC-20190813.7z",
+      "files": [
+        "E4.flac"
+      ]
+    },
+    "sounds/open/FreePats/sweep-pad/E5.mp3": {
+      "archive": "https://github.com/freepats/sweep-pad/releases/download/2019-08-13/SweepPad-SFZ+FLAC-20190813.7z",
+      "files": [
+        "E5.flac"
+      ]
+    },
+    "sounds/open/FreePats/sweep-pad/Gs2.mp3": {
+      "archive": "https://github.com/freepats/sweep-pad/releases/download/2019-08-13/SweepPad-SFZ+FLAC-20190813.7z",
+      "files": [
+        "G#2.flac"
+      ]
+    },
+    "sounds/open/FreePats/sweep-pad/Gs3.mp3": {
+      "archive": "https://github.com/freepats/sweep-pad/releases/download/2019-08-13/SweepPad-SFZ+FLAC-20190813.7z",
+      "files": [
+        "G#3.flac"
+      ]
+    },
+    "sounds/open/FreePats/sweep-pad/Gs4.mp3": {
+      "archive": "https://github.com/freepats/sweep-pad/releases/download/2019-08-13/SweepPad-SFZ+FLAC-20190813.7z",
+      "files": [
+        "G#4.flac"
+      ]
+    },
+    "sounds/open/FreePats/sweep-pad/Gs5.mp3": {
+      "archive": "https://github.com/freepats/sweep-pad/releases/download/2019-08-13/SweepPad-SFZ+FLAC-20190813.7z",
+      "files": [
+        "G#5.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/A3.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "A3vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/A4.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "A4vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/A5.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "A5vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/A6.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "A6vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/A7.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "A7vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/B1.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "B1vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/B2.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "B2vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/B7.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "B7vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/C1.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "C1vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/C4.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "C4vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/C5.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "C5vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/C6.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "C6vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/C7.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "C7vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/Ds2.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "D#2vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/Ds3.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "D#3vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/Ds4.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "D#4vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/Ds5.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "D#5vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/Ds6.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "D#6vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/Ds7.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "D#7vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/Fs1.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "F#1vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/Fs2.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "F#2vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/Fs3.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "F#3vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/Fs4.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "F#4vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/Fs5.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "F#5vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/Fs6.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "F#6vH.flac"
+      ]
+    },
+    "sounds/open/FreePats/upright-piano/Fs7.mp3": {
+      "archive": "https://freepats.zenvoid.org/Piano/UprightPianoKW/UprightPianoKW-small-SFZ+FLAC-20190703.7z",
+      "files": [
+        "F#7vH.flac"
+      ]
+    },
+    "sounds/open/VSCO2/cello-section/A2.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_A2_v1_1.wav",
+    "sounds/open/VSCO2/cello-section/B1.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_B1_v1_1.wav",
+    "sounds/open/VSCO2/cello-section/B3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_B3_v1_1.wav",
+    "sounds/open/VSCO2/cello-section/C1.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_C1_v1_1.wav",
+    "sounds/open/VSCO2/cello-section/C3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_C3_v1_1.wav",
+    "sounds/open/VSCO2/cello-section/D2.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_D2_v1_1.wav",
+    "sounds/open/VSCO2/cello-section/D4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_D4_v1_1.wav",
+    "sounds/open/VSCO2/cello-section/E1.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_E1_v1_1.wav",
+    "sounds/open/VSCO2/cello-section/E3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_E3_v1_1.wav",
+    "sounds/open/VSCO2/cello-section/F2.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_F2_v1_1.wav",
+    "sounds/open/VSCO2/cello-section/F4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_F4_v1_1.wav",
+    "sounds/open/VSCO2/cello-section/G1.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_G1_v1_1.wav",
+    "sounds/open/VSCO2/cello-section/G3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_G3_v1_1.wav",
+    "sounds/open/VSCO2/clarinet/As2.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_A%232_v2_rr1_sum.wav",
+    "sounds/open/VSCO2/clarinet/As3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_A%233_v2_rr1_sum.wav",
+    "sounds/open/VSCO2/clarinet/As4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_A%234_v2_rr1_sum.wav",
+    "sounds/open/VSCO2/clarinet/D2.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_D2_v2_rr1_sum.wav",
+    "sounds/open/VSCO2/clarinet/D3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_D3_v2_rr1_sum.wav",
+    "sounds/open/VSCO2/clarinet/D4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_D4_v2_rr1_sum.wav",
+    "sounds/open/VSCO2/clarinet/D5.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_D5_v2_rr1_sum.wav",
+    "sounds/open/VSCO2/clarinet/F2.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F2_v2_rr1_sum.wav",
+    "sounds/open/VSCO2/clarinet/F3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v2_rr1_sum.wav",
+    "sounds/open/VSCO2/clarinet/F4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v2_rr1_sum.wav",
+    "sounds/open/VSCO2/clarinet/Fs5.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F%235_v2_rr1_sum.wav",
+    "sounds/open/VSCO2/marimba/B2.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Marimba/Marimba_hit_Outrigger_B2_loud_01.wav",
+    "sounds/open/VSCO2/marimba/B4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Marimba/Marimba_hit_Outrigger_B4_loud_01.wav",
+    "sounds/open/VSCO2/marimba/C2.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Marimba/Marimba_hit_Outrigger_C2_loud_01.wav",
+    "sounds/open/VSCO2/marimba/C4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Marimba/Marimba_hit_Outrigger_C4_loud_01.wav",
+    "sounds/open/VSCO2/marimba/C6.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Marimba/Marimba_hit_Outrigger_C6_loud_01.wav",
+    "sounds/open/VSCO2/marimba/F1.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Marimba/Marimba_hit_Outrigger_F1_loud_01.wav",
+    "sounds/open/VSCO2/marimba/F3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Marimba/Marimba_hit_Outrigger_F3_loud_01.wav",
+    "sounds/open/VSCO2/marimba/F5.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Marimba/Marimba_hit_Outrigger_F5_loud_01.wav",
+    "sounds/open/VSCO2/marimba/G2.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Marimba/Marimba_hit_Outrigger_G2_loud_01.wav",
+    "sounds/open/VSCO2/marimba/G4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Marimba/Marimba_hit_Outrigger_G4_loud_01.wav",
+    "sounds/open/VSCO2/piccolo/C5.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Piccolo/Sus/piccolo_C5_sustain1.wav",
+    "sounds/open/VSCO2/piccolo/C6.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Piccolo/Sus/piccolo_C6_sustain1.wav",
+    "sounds/open/VSCO2/piccolo/G4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Piccolo/Sus/piccolo_G4_sustain1.wav",
+    "sounds/open/VSCO2/piccolo/G5.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Piccolo/Sus/piccolo_G5_sustain1.wav",
+    "sounds/open/VSCO2/piccolo/G6.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Piccolo/Sus/piccolo_G6_sustain1.wav",
+    "sounds/open/VSCO2/solo-violin/A3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A3_f.wav",
+    "sounds/open/VSCO2/solo-violin/A4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A4_f.wav",
+    "sounds/open/VSCO2/solo-violin/A5.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A5_f.wav",
+    "sounds/open/VSCO2/solo-violin/A6.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A6_f.wav",
+    "sounds/open/VSCO2/solo-violin/C4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C4_f.wav",
+    "sounds/open/VSCO2/solo-violin/C5.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C5_f.wav",
+    "sounds/open/VSCO2/solo-violin/C6.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C6_f.wav",
+    "sounds/open/VSCO2/solo-violin/C7.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C7_f.wav",
+    "sounds/open/VSCO2/solo-violin/E4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_E4_f.wav",
+    "sounds/open/VSCO2/solo-violin/E5.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_E5_f.wav",
+    "sounds/open/VSCO2/solo-violin/E6.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_E6_f.wav",
+    "sounds/open/VSCO2/solo-violin/G3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G3_f.wav",
+    "sounds/open/VSCO2/solo-violin/G4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G4_f.wav",
+    "sounds/open/VSCO2/solo-violin/G5.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G5_f.wav",
+    "sounds/open/VSCO2/solo-violin/G6.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G6_f.wav",
+    "sounds/open/VSCO2/transverse-flute/A3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_A3_v1_1.wav",
+    "sounds/open/VSCO2/transverse-flute/A4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_A4_v1_1.wav",
+    "sounds/open/VSCO2/transverse-flute/A5.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_A5_v1_1.wav",
+    "sounds/open/VSCO2/transverse-flute/C3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_C3_v1_1.wav",
+    "sounds/open/VSCO2/transverse-flute/C4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_C4_v1_1.wav",
+    "sounds/open/VSCO2/transverse-flute/C5.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_C5_v1_1.wav",
+    "sounds/open/VSCO2/transverse-flute/C6.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_C6_v1_1.wav",
+    "sounds/open/VSCO2/transverse-flute/E3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_E3_v1_1.wav",
+    "sounds/open/VSCO2/transverse-flute/E4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_E4_v1_1.wav",
+    "sounds/open/VSCO2/transverse-flute/E5.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_E5_v1_1.wav",
+    "sounds/open/VSCO2/trumpet/A2.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A2_v1_rr1.wav",
+    "sounds/open/VSCO2/trumpet/A4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A4_v1_rr1.wav",
+    "sounds/open/VSCO2/trumpet/As3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A%233_v1_rr1.wav",
+    "sounds/open/VSCO2/trumpet/C3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_C3_v1_rr1.wav",
+    "sounds/open/VSCO2/trumpet/C5.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_C5_v1_rr1.wav",
+    "sounds/open/VSCO2/trumpet/D4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v1_rr1.wav",
+    "sounds/open/VSCO2/trumpet/Ds3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_D%233_v1_rr1.wav",
+    "sounds/open/VSCO2/trumpet/F2.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_F2_v1_rr1.wav",
+    "sounds/open/VSCO2/trumpet/F4.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v1_rr1.wav",
+    "sounds/open/VSCO2/trumpet/G3.mp3": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v1_rr1.wav",
+    "sounds/open/Versilian/folk-harp/C1.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_C1_v3_RR1.wav",
+    "sounds/open/Versilian/folk-harp/C2.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_C2_v3_RR1.wav",
+    "sounds/open/Versilian/folk-harp/C3.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_C3_v3_RR1.wav",
+    "sounds/open/Versilian/folk-harp/C4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_C4_v3_RR1.wav",
+    "sounds/open/Versilian/folk-harp/C5.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_C5_v3_RR1.wav",
+    "sounds/open/Versilian/folk-harp/E1.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_E1_v3_RR1.wav",
+    "sounds/open/Versilian/folk-harp/E2.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_E2_v3_RR1.wav",
+    "sounds/open/Versilian/folk-harp/E3.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_E3_v3_RR1.wav",
+    "sounds/open/Versilian/folk-harp/E4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_E4_v3_RR1.wav",
+    "sounds/open/Versilian/folk-harp/E5.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_E5_v3_RR1.wav",
+    "sounds/open/Versilian/folk-harp/Gs1.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_G%231_v3_RR1.wav",
+    "sounds/open/Versilian/folk-harp/Gs2.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_G%232_v3_RR1.wav",
+    "sounds/open/Versilian/folk-harp/Gs3.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_G%233_v3_RR1.wav",
+    "sounds/open/Versilian/folk-harp/Gs4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_G%234_v3_RR1.wav",
+    "sounds/open/Versilian/folk-harp/Gs5.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Folk%20Harp/EWHarp_Normal_G%235_v3_RR1.wav",
+    "sounds/open/Versilian/kawai-grand-piano/A5.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_A5_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/A6.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_A6_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/B4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_B4_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/C0.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C0_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/C1.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C1_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/C2.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C2_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/C3.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C3_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/C4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C4_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/C7.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_C7_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/Ds5.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_D%235_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/Ds6.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_D%236_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/E2.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_E2_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/E3.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_E3_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/E4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_E4_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/Fs0.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_F%230_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/Fs1.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_F%231_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/Gs2.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_G%232_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/Gs3.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_G%233_v3_rr1_Player.wav",
+    "sounds/open/Versilian/kawai-grand-piano/Gs4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_G%234_v3_rr1_Player.wav",
+    "sounds/open/Versilian/ocarina/A3.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Typical/Sustains/Sus/StdOcarina_Sus_A3.wav",
+    "sounds/open/Versilian/ocarina/A4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Typical/Sustains/Sus/StdOcarina_Sus_A4.wav",
+    "sounds/open/Versilian/ocarina/As4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Typical/Sustains/Sus/StdOcarina_Sus_A%234.wav",
+    "sounds/open/Versilian/ocarina/B3.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Typical/Sustains/Sus/StdOcarina_Sus_B3.wav",
+    "sounds/open/Versilian/ocarina/C5.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Typical/Sustains/Sus/StdOcarina_Sus_C5.wav",
+    "sounds/open/Versilian/ocarina/Cs4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Typical/Sustains/Sus/StdOcarina_Sus_C%234.wav",
+    "sounds/open/Versilian/ocarina/Cs5.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Typical/Sustains/Sus/StdOcarina_Sus_C%235.wav",
+    "sounds/open/Versilian/ocarina/D4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Typical/Sustains/Sus/StdOcarina_Sus_D4.wav",
+    "sounds/open/Versilian/ocarina/E4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Typical/Sustains/Sus/StdOcarina_Sus_E4.wav",
+    "sounds/open/Versilian/ocarina/Fs4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Typical/Sustains/Sus/StdOcarina_Sus_F%234.wav",
+    "sounds/open/Versilian/ocarina/Gs4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Typical/Sustains/Sus/StdOcarina_Sus_G%234.wav",
+    "sounds/open/Versilian/tenor-recorder/A4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Baroque%20Tenor%20Recorder/Sustain/TenRecorder_Sus_A4_rr1_Main.wav",
+    "sounds/open/Versilian/tenor-recorder/As3.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Baroque%20Tenor%20Recorder/Sustain/TenRecorder_Sus_A%233_rr1_Main.wav",
+    "sounds/open/Versilian/tenor-recorder/C3.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Baroque%20Tenor%20Recorder/Sustain/TenRecorder_Sus_C3_rr1_Main.wav",
+    "sounds/open/Versilian/tenor-recorder/C4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Baroque%20Tenor%20Recorder/Sustain/TenRecorder_Sus_C4_rr1_Main.wav",
+    "sounds/open/Versilian/tenor-recorder/C5.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Baroque%20Tenor%20Recorder/Sustain/TenRecorder_Sus_C5_rr1_Main.wav",
+    "sounds/open/Versilian/tenor-recorder/D3.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Baroque%20Tenor%20Recorder/Sustain/TenRecorder_Sus_D3_rr1_Main.wav",
+    "sounds/open/Versilian/tenor-recorder/D4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Baroque%20Tenor%20Recorder/Sustain/TenRecorder_Sus_D4_rr1_Main.wav",
+    "sounds/open/Versilian/tenor-recorder/E3.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Baroque%20Tenor%20Recorder/Sustain/TenRecorder_Sus_E3_rr1_Main.wav",
+    "sounds/open/Versilian/tenor-recorder/E4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Baroque%20Tenor%20Recorder/Sustain/TenRecorder_Sus_E4_rr1_Main.wav",
+    "sounds/open/Versilian/tenor-recorder/Fs3.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Baroque%20Tenor%20Recorder/Sustain/TenRecorder_Sus_F%233_rr1_Main.wav",
+    "sounds/open/Versilian/tenor-recorder/Fs4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Baroque%20Tenor%20Recorder/Sustain/TenRecorder_Sus_F%234_rr1_Main.wav",
+    "sounds/open/Versilian/tenor-recorder/Gs3.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Baroque%20Tenor%20Recorder/Sustain/TenRecorder_Sus_G%233_rr1_Main.wav",
+    "sounds/open/Versilian/tenor-recorder/Gs4.mp3": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Baroque%20Tenor%20Recorder/Sustain/TenRecorder_Sus_G%234_rr1_Main.wav"
+  }
+}
