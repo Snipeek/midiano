@@ -68,7 +68,7 @@ const inlineEdit = (span: HTMLElement, initial: string, placeholder: string, onC
 // четвертей, приглушённые цвета пэдов, скруглённые удары с отступом от краёв — иначе «радужный забор».
 const drawBar = (cv: HTMLCanvasElement, hits: Hit[], length: number, bpm: number, active: boolean, now: number): void => {
     const dpr = window.devicePixelRatio || 1;
-    const w = Math.max(10, cv.clientWidth), hgt = 22;
+    const w = Math.max(10, cv.clientWidth), hgt = 20;
     if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(hgt * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(hgt * dpr); }
     const ctx = cv.getContext('2d') as CanvasRenderingContext2D;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -79,8 +79,6 @@ const drawBar = (cv: HTMLCanvasElement, hits: Hit[], length: number, bpm: number
     // Активный слой — светлее, запись — красная. Внешнего контейнера у списка нет — рамки не дублируются.
     ctx.fillStyle = rec ? 'rgba(255, 80, 80, 0.10)' : active ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.04)';
     ctx.beginPath(); ctx.roundRect(0, 2, w, hgt - 4, 6); ctx.fill();
-    ctx.strokeStyle = rec ? 'rgba(255, 80, 80, 0.45)' : 'rgba(255,255,255,0.10)';
-    ctx.lineWidth = 1; ctx.stroke();
     if (rec) { // мигающая точка записи
         ctx.fillStyle = `rgba(255, 60, 60, ${(0.5 + 0.5 * Math.sin(now / 120)).toFixed(3)})`;
         ctx.beginPath(); ctx.arc(6, hgt / 2, 3, 0, Math.PI * 2); ctx.fill();
@@ -94,7 +92,7 @@ const drawBar = (cv: HTMLCanvasElement, hits: Hit[], length: number, bpm: number
     // Удары: приглушённый цвет пэда, скруглённые, не касаются краёв дорожки
     for (const hit of hits) {
         const x = Math.min(w - 2, Math.max(2, (hit.offset / len) * w));
-        ctx.fillStyle = padColor(hit.pad, 0.95, 38, 72);
+        ctx.fillStyle = padColor(hit.pad, 0.82, 30, 71);
         ctx.beginPath(); ctx.roundRect(x - 1.5, 5, 3, hgt - 10, 1.5); ctx.fill();
     }
     if (active) {
@@ -217,8 +215,14 @@ export function createLayersPanel(buildControls?: (root: HTMLElement) => void, h
     };
     const importModal = createImportModal(importAny);
     document.body.append(importModal.el);
-    const importBtn = Button('⇪ Импорт', () => importModal.open());
-    importBtn.el.title = 'MIDI, MP3, MP4, WAV — файл можно перетащить в окно; тип определится сам';
+    const importBtn = Button('', () => importModal.open());
+    importBtn.el.classList.add('ui-layer-import');
+    importBtn.el.setAttribute('aria-label', 'Импорт');
+    importBtn.el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v11m-4-4 4 4 4-4M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/>
+    </svg>`;
+    importBtn.el.title = 'Импорт: MIDI, MP3, MP4, WAV — файл можно перетащить в окно; тип определится сам';
     btns.append(importBtn.el);
 
     // Хук кнопки ● в верхней капсуле: видна, только когда есть активный слой;
@@ -344,32 +348,32 @@ export function createLayersPanel(buildControls?: (root: HTMLElement) => void, h
     type SongItem = ReturnType<typeof songs>[number];
     const drawSongBar = (cv: HTMLCanvasElement, sng: SongItem, active: boolean): void => {
         const dpr = window.devicePixelRatio || 1;
-        const w = Math.max(10, cv.clientWidth), hgt = 22;
+        const w = Math.max(10, cv.clientWidth), hgt = 20;
         if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(hgt * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(hgt * dpr); }
         const c = cv.getContext('2d') as CanvasRenderingContext2D;
         c.setTransform(dpr, 0, 0, dpr, 0, 0);
         c.clearRect(0, 0, w, hgt);
         c.fillStyle = active ? 'rgba(255,255,255,0.07)' : 'rgba(255,255,255,0.04)';
         c.beginPath(); c.roundRect(0, 2, w, hgt - 4, 6); c.fill();
-        c.strokeStyle = 'rgba(255,255,255,0.10)'; c.lineWidth = 1; c.stroke();
         // Мини-пианоролл: нота — прямоугольник (x — время, ширина — длительность, y — высота звука),
-        // цвет — как у ноты в рулоне. Дорожка в 22 px не показывает детали, но форму мелодии видно сразу.
+        // на миниатюре читаются контур мелодии и позиция обучения.
         const notes = sng.notes;
         if (!notes.length) return;
         const len = Math.max(0.5, songDuration(sng));
         c.fillStyle = 'rgba(255,255,255,0.09)';
-        const q = beatSeconds(sng.bpm);
-        for (let t = q; t < len; t += q) c.fillRect(Math.round((t / len) * w) - 0.5, 5, 1, hgt - 10);
+        const bar = barSeconds(sng.bpm);
+        const gridStep = bar * Math.max(1, Math.ceil((len / bar) / (w / 12)));
+        for (let t = gridStep; t < len; t += gridStep) c.fillRect(Math.round((t / len) * w) - 0.5, 5, 1, hgt - 10);
         let lo = Infinity, hi = -Infinity;
         for (const n of notes) { if (n.midi < lo) lo = n.midi; if (n.midi > hi) hi = n.midi; }
         const rows = Math.max(1, hi - lo + 1);
         const inner = hgt - 8; // отступ 4 px сверху и снизу
-        const rowH = Math.max(1.5, Math.min(4, inner / rows));
+        const rowH = Math.max(1, Math.min(3, inner / rows));
         const yOf = (m: number): number => 4 + (hi - m) / rows * (inner - rowH);
+        c.fillStyle = active ? 'rgba(174,190,250,.55)' : 'rgba(156,170,205,.38)';
         for (const n of notes) {
             const x = (n.time / len) * w;
-            const nw = Math.max(1.5, (n.duration / len) * w);
-            c.fillStyle = `hsla(${(n.midi % 12) * 30}, 55%, 68%, 0.85)`;
+            const nw = Math.max(1, (n.duration / len) * w);
             c.beginPath(); c.roundRect(x, yOf(n.midi), Math.min(nw, w - x), rowH, 1); c.fill();
         }
         if (active && practice.song?.id === sng.id) {
@@ -393,7 +397,7 @@ export function createLayersPanel(buildControls?: (root: HTMLElement) => void, h
             name: song.name,
             title: '▶ — рулон показывает следующую ноту, продвижение по нажатию · правая кнопка — меню',
             active,
-            marker: el('span', 'ui-song-tag', '🎓'),
+            marker: el('span', 'ui-song-tag', '♪'),
             metadata: { short: description, full: description },
             showStopIcon: active,
             playbackLabel: active ? 'Остановить' : 'Играть по нотам',
@@ -514,7 +518,7 @@ export function createLayersPanel(buildControls?: (root: HTMLElement) => void, h
         contextMenu.close();
         list.replaceChildren();
         if (!items.length && !songs().length) {
-            list.append(el('div', 'ui-layers-empty', 'Пока пусто. Нажмите «＋ Добавить» — в верхней капсуле появится кнопка «Запись». Нажмите её и бейте по пэдам (клавиши Z X C V B N M , .) или играйте нотами. «⇪ Импорт» открывает окно: MIDI — точно, MP3/MP4 — мелодия распознаётся прямо в браузере, файл можно просто перетащить туда.'));
+            list.append(el('div', 'ui-layers-empty', 'Пока пусто. Нажмите «＋ Добавить» — в верхней капсуле появится кнопка «Запись». Нажмите её и бейте по пэдам (клавиши Z X C V B N M , .) или играйте нотами. «Импорт» открывает окно: MIDI — точно, MP3/MP4 — мелодия распознаётся прямо в браузере, файл можно просто перетащить туда.'));
             return;
         }
         // В режиме чата — только обсуждаемый слой и актуальный (выбранный/играющий)

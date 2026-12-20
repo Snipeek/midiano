@@ -39,7 +39,6 @@ export function createTrackRow(options: TrackRowOptions): HTMLElement {
     const playback = document.createElement('button');
     playback.type = 'button';
     playback.className = options.showStopIcon ? 'ui-layer-play ui-layer-play-on' : 'ui-layer-play';
-    playback.textContent = options.showStopIcon ? '■' : '▶';
     playback.setAttribute('aria-label', options.playbackLabel);
     playback.addEventListener('click', (event) => {
         event.stopPropagation();
@@ -47,7 +46,12 @@ export function createTrackRow(options: TrackRowOptions): HTMLElement {
     });
     const preview = document.createElement('canvas');
     preview.className = 'ui-loop-bar';
-    header.append(options.marker, name, metadata, playback);
+    const details = document.createElement('div');
+    details.className = 'ui-layer-main';
+    details.append(name, metadata);
+    options.marker.setAttribute('aria-hidden', 'true');
+    preview.setAttribute('aria-hidden', 'true');
+    header.append(options.marker, details, playback);
     row.append(header, preview);
 
     row.addEventListener('click', (event) => {

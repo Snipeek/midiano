@@ -4,9 +4,10 @@ import { KEY_WHITE, KEY_BLACK, KEY_DRUMS, keyChar } from './keys';
 import { loop, loopPhase, onLoopHit } from './loop';
 import { PAD_COUNT, PAD_LABELS, padColor } from './domain/pads';
 import { barSeconds, BPM_DEFAULT } from './domain/tempo';
-import { readRawSetting, writeRawSetting } from './domain/settings';
+import { embedded, readRawSetting, writeRawSetting } from './domain/settings';
 import { onPracticeChange, practice, practiceActive, practiceProgress, practiceStop, type PracticeResult } from './practice';
 import { midiFromName, ROLL_MIN_MIDI } from './domain/song';
+import { keyRange, onKeyRangeChange, inMyRange } from './key-range';
 
 export type RollDirection = 'up' | 'left';
 type PadFlash = { time: number; velocity: number };
@@ -162,22 +163,25 @@ function drawPractice(ctx: CanvasRenderingContext2D, now: number): void {
     else { const dt = Math.min(0.1, Math.max(0, (now - practiceFrameAt) / 1000)); practiceT += (target - practiceT) * (1 - Math.exp(-dt / PRACTICE_TAU)); }
     practiceFrameAt = now;
     const wrong = practiceActive() && now - practice.wrongAt < WRONG_FLASH_MS;
-    const waitingEnd = practice.idx + practice.waiting.length;
     const px = PIXELS_PER_MS * 1000; // px в секунду
     ctx.font = labelFont;
 
-    for (let i = practice.idx; i < song.notes.length; i++) {
+    for (let i = practice.chordStart; i < song.notes.length; i++) {
         const n = song.notes[i];
         const d = (n.time - practiceT) * px; // расстояние от линии «сейчас» (клавиатура)
         if (d > (horiz ? viewWidth : viewHeight)) break;
         const len = Math.max(0.08, n.duration) * px;
-        const isWaiting = i < waitingEnd;
-        const pressed = isWaiting && practice.pressedIdx.has(i - practice.idx);
+        const pos = practice.waitingIdx.indexOf(i);
+        const isWaiting = pos >= 0;
+        const pressed = isWaiting && practice.pressed.has(pos);
+        // Ноты вне клавиатуры пользователя — полупрозрачные призраки без маркера и подписи: их нажимать не нужно
+        const mine = inMyRange(n.midi);
         const hue = isWaiting && wrong ? 0 : noteHue(n.midi);
         const col = n.midi - ROLL_MIN_MIDI;
         const body = isWaiting
             ? `hsla(${hue}, 70%, ${wrong ? 50 : 60}%, ${pressed ? 0.35 : 1})`
             : `hsla(${hue}, 45%, 65%, 0.5)`;
+        ctx.globalAlpha = mine ? 1 : 0.3;
 
         if (!horiz) {
             const bottom = viewHeight - kbHeight() - Math.max(0, d);
@@ -188,6 +192,7 @@ function drawPractice(ctx: CanvasRenderingContext2D, now: number): void {
             if (isWaiting && !pressed) { ctx.fillStyle = `hsla(${hue}, 60%, 60%, 0.25)`; ctx.fillRect(x - 2, y, cw + 4, h); }
             ctx.fillStyle = body;
             ctx.beginPath(); ctx.roundRect(bx, y, w, h, Math.min(3, w / 2)); ctx.fill();
+            ctx.globalAlpha = 1;
             if (isWaiting && !pressed) {
                 ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(bx, bottom - 4, w, 4, 2); ctx.fill();
                 const kl = KEY_LABEL.get(n.midi);
@@ -208,6 +213,7 @@ function drawPractice(ctx: CanvasRenderingContext2D, now: number): void {
             if (isWaiting && !pressed) { ctx.fillStyle = `hsla(${hue}, 60%, 60%, 0.25)`; ctx.fillRect(l, y - 2, w, cw + 4); }
             ctx.fillStyle = body;
             ctx.beginPath(); ctx.roundRect(l, by, w, h, Math.min(3, h / 2)); ctx.fill();
+            ctx.globalAlpha = 1;
             if (isWaiting && !pressed) {
                 ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(edge - 4, by, 4, h, 2); ctx.fill();
                 const kl = KEY_LABEL.get(n.midi);
@@ -237,16 +243,15 @@ function renderPracticeHud(): void {
     }
     if (!hudEl) {
         const style = document.createElement('style');
-        style.textContent = `.practice-hud{position:fixed;left:50%;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:12px;
-  background:rgba(23,25,32,.9);border:1px solid var(--line-strong);color:var(--text);font:500 13px/1.4 -apple-system,Arial,sans-serif;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden}
-  .practice-hud[hidden]{display:none}.practice-hud b{font-weight:600;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+        style.textContent = `.practice-hud{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:1002;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:12px;
+  background:rgba(23,25,32,.9);border:1px solid var(--line-strong);color:var(--text);font:500 13px/1.4 -apple-system,Arial,sans-serif;white-space:nowrap;box-sizing:border-box;max-width:calc(100vw - 16px);overflow:hidden}
+  .practice-hud[hidden]{display:none}.practice-hud.ph-finished{top:64px}.practice-hud b{font-weight:600;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
   .practice-hud .ph-sep{color:var(--muted)}.practice-hud .ph-miss{color:#ff8a80}.practice-hud .ph-ok{color:#8ee6a8}
   .practice-hud .ph-miss:empty,.practice-hud .ph-ok:empty,.practice-hud .ph-sep:empty{display:none}
   .practice-hud button{height:28px;padding:0 12px;border:0;border-radius:8px;background:var(--bg-control);color:var(--text);font:600 12px -apple-system,Arial,sans-serif;cursor:pointer}
   .practice-hud button:hover{background:#2a2e39}`;
         document.head.append(style);
         hudEl = document.createElement('div'); hudEl.className = 'practice-hud'; hudEl.setAttribute('aria-live', 'polite');
-        hudEl.style.top = '64px';
         const mk = (cls: string, text: string): HTMLElement => { const s = document.createElement('span'); s.className = cls; s.textContent = text; return s; };
         hudTitle = document.createElement('b');
         hudProgress = mk('', '');
@@ -261,11 +266,14 @@ function renderPracticeHud(): void {
     hudTitle.textContent = song.name;
     hudTitle.title = song.name;
     hudProgress.textContent = `${done} / ${total}`;
-    hudComplete.textContent = practice.finished ? 'Сыграно!' : '';
+    hudEl.classList.toggle('ph-finished', practice.finished);
     hudMistakes.textContent = practice.mistakes ? `${practice.mistakes} ош.` : '';
+    hudComplete.textContent = practice.finished ? 'Сыграно!' : practice.skipped ? `${practice.skipped} вне клавиатуры` : '';
     hudEl.hidden = false;
 }
 onPracticeChange(renderPracticeHud);
+// Сменили число клавиш — клавиатура рулона перерисовывается (чужие клавиши приглушены по-новому)
+onKeyRangeChange(() => { resizeCanvas(); idle = false; });
 
 export const hitPad = (idx: number, velocity = 1): void => {
     padFlash[idx] = { time: performance.now(), velocity: Math.min(1, Math.max(0.1, velocity)) };
@@ -459,6 +467,14 @@ function drawKeyboard(b: CanvasRenderingContext2D): void {
         b.shadowOffsetX = 0;
         b.shadowOffsetY = 0;
     }
+
+    // Клавиши вне диапазона физической клавиатуры пользователя — приглушены: на них нечего нажимать.
+    // Граница проходит по линии раздела белых клавиш (центр чёрной колонки), как и линии выше.
+    const edgeOf = (col: number): number => col < TOTAL_KEYS && IS_BLACK[col % SEMITONES.length] ? colX(col) + colW(col) / 2 : colX(col);
+    const from = Math.max(0, keyRange.low - ROLL_MIN_MIDI), to = Math.min(TOTAL_KEYS, keyRange.high - ROLL_MIN_MIDI + 1);
+    b.fillStyle = 'rgba(7, 8, 12, 0.72)';
+    if (from > 0) { kbRect(b, 0, colX(0), KB_KEY_H, edgeOf(from) - colX(0), 0); b.fill(); }
+    if (to < TOTAL_KEYS) { kbRect(b, 0, edgeOf(to), KB_KEY_H, COL_X[TOTAL_KEYS] - edgeOf(to), 0); b.fill(); }
 }
 
 // Зажатая нота подсвечивает свою клавишу цветом ноты; ctx, а не фон — гаснет при отпускании.
@@ -497,7 +513,7 @@ function resizeCanvas(): void {
     // пока колонки не созданы или скрыты (узкий экран) — не учитываем
     const shown = (sel: string): number => { const c = document.querySelector(sel); return c && getComputedStyle(c).display !== 'none' ? c.getBoundingClientRect().width : 0; };
     // На узком экране (≤900px) правая колонка — нижняя шторка и ширину рулона не съедает
-    const PANEL_W = (window.innerWidth > 900 ? shown('.ui-col-right') : 0) + (window.innerWidth > 520 ? 20 : 0);
+    const PANEL_W = (embedded || window.innerWidth > 900 ? shown('.ui-col-right') : 0) + (window.innerWidth > 520 ? 20 : 0);
     const LEFT_W = shown('.ui-col-left') + (window.innerWidth > 900 ? 20 : 0);
     canvas.style.left = LEFT_W + 'px';
     viewWidth = Math.max(200, window.innerWidth - PANEL_W - LEFT_W);

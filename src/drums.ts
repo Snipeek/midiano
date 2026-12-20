@@ -1,6 +1,6 @@
 // Ударная установка на сэмплах: 8 пэдов контроллера → инструменты.
 // Сэмлы — наборы из репозитория Tonejs/audio (CC0), лежат в public/drums[/<Набор>].
-// Все наборы имеют одинаковый состав из 6 файлов, поэтому карта нот общая.
+// Старые наборы используют 6 сэмплов, новые — отдельный сэмпл для каждого пэда.
 import { Sampler, Gain, context, dbToGain } from 'tone';
 import { PAD_LABELS, PAD_COUNT } from './domain/pads';
 
@@ -16,6 +16,9 @@ export const DRUM_KITS: Record<string, string> = {
   'Breakbeat 8': 'breakbeat8',
   'Breakbeat 9': 'breakbeat9',
   'Breakbeat 13': 'breakbeat13',
+  'FreePats Electronic': 'freepats-electronic',
+  'Phazite Acoustic': 'phazite-acoustic',
+  'Phazite 808': 'phazite-808',
 };
 
 const DEFAULT_KIT = 'Акустика';
@@ -35,24 +38,31 @@ bus.toDestination();
 export function updateDrums(): void { bus.gain.rampTo(dbToGain(drumsConfig.volume), 0.02); }
 
 const BASE = import.meta.env.BASE_URL + 'drums/';
-const URLS = { C1: 'kick.mp3', D1: 'snare.mp3', E1: 'hihat.mp3', F1: 'tom1.mp3', G1: 'tom2.mp3', A1: 'tom3.mp3' };
-// Один сэмплер: нота → сэмпл. Пэды 7–8 — те же сэмплы с другой высотой (полноценных crash/clap в наборах нет).
-// Сэмплер на каждый набор, создаётся лениво при первом выборе и остаётся в кэше (повторное переключение мгновенно).
+const LEGACY_URLS = { C1: 'kick.mp3', D1: 'snare.mp3', E1: 'hihat.mp3', F1: 'tom1.mp3', G1: 'tom2.mp3', A1: 'tom3.mp3' };
+const FULL_PAD_NOTES = ['C1', 'D1', 'E1', 'F1', 'G1', 'A1', 'B1', 'C2'];
+const FULL_PAD_FILES = ['kick', 'snare', 'hihat', 'clap', 'tom1', 'tom2', 'hat-open', 'crash'];
+const FULL_PAD_URLS = Object.fromEntries(FULL_PAD_NOTES.map((note, i) => [note, FULL_PAD_FILES[i] + '.mp3']));
+const FULL_PAD_KITS = new Set(['freepats-electronic', 'phazite-acoustic', 'phazite-808']);
+
+// Наборы загружаются при первом выборе и остаются в кэше.
 const samplers: Record<string, Sampler> = {};
-const getSampler = (kit: string): Sampler => {
-  const dir = DRUM_KITS[kit] ?? '';
-  const s = new Sampler({ urls: URLS, baseUrl: BASE + (dir ? dir + '/' : '') });
-  s.connect(bus);
-  return samplers[dir] ??= s;
+const getSampler = (dir: string): Sampler => {
+  if (samplers[dir]) return samplers[dir];
+  const sampler = new Sampler({
+    urls: FULL_PAD_KITS.has(dir) ? FULL_PAD_URLS : LEGACY_URLS,
+    baseUrl: BASE + (dir ? dir + '/' : ''),
+  });
+  sampler.connect(bus);
+  return samplers[dir] = sampler;
 };
-const sampler = getSampler(drumsConfig.kit);
+const sampler = getSampler(DRUM_KITS[drumsConfig.kit]);
 export const drumsReady = sampler.loaded;
 
 // Смена набора: гасим звучащие удары старого и начинаем грузить новый (удары до окончания загрузки молча пропускаются)
 export function setDrumKit(kit: string): void {
   drumsAllOff();
   drumsConfig.kit = kit in DRUM_KITS ? kit : DEFAULT_KIT;
-  getSampler(drumsConfig.kit);
+  getSampler(DRUM_KITS[drumsConfig.kit]);
 }
 
 // Нота сэмпла для каждого пэда; подписи — PAD_LABELS (тот же порядок)
@@ -81,7 +91,11 @@ export const padIndex = (note: number): number => {
 export function playDrum(idx: number, velocity = 1, time = context.currentTime, extraDb = 0): void {
   const mixDb = (drumsConfig as unknown as Record<string, number>)[`pad${idx}`];
   const v = Math.min(1, Math.max(0.03, velocity * dbToGain(mixDb + extraDb)));
-  getSampler(drumsConfig.kit).triggerAttack(PADS[idx].note, time, v);
+  const dir = DRUM_KITS[drumsConfig.kit];
+  const kitSampler = getSampler(dir);
+  if (!kitSampler.loaded) return;
+  const note = FULL_PAD_KITS.has(dir) ? FULL_PAD_NOTES[idx] : PADS[idx]?.note;
+  if (note) kitSampler.triggerAttack(note, time, v);
 }
 
 export function drumsAllOff(): void { for (const s of Object.values(samplers)) s.releaseAll(); }

@@ -2,7 +2,7 @@
 // капсула-бегунок, тик-марки, моноширинное значение справа, spring-анимация на чистом CSS.
 // Без React/Tailwind — vanilla TS. Все контролы возвращают объект с set()/get и onChange().
 
-import { readRawSetting, writeRawSetting } from './domain/settings';
+import { embedded, readRawSetting, writeRawSetting, removeSetting } from './domain/settings';
 
 // ---------- базовая обёртка ----------
 type Attrs = Record<string, unknown>;
@@ -171,16 +171,20 @@ body{margin:0;background:var(--bg-page)}
 /* Строка лупа: кнопки, контролы лупера, мини-полоса */
 .ui-layer-btns{display:flex;gap:var(--space-sm)}
 .ui-layer-btns > *{flex:1 1 0}
+.ui-layer-btns > .ui-layer-import{flex:0 0 var(--control-height);width:var(--control-height);justify-content:center;padding:0}
+.ui-layer-import svg{width:18px;height:18px}
 .ui-loop-controls{display:flex;flex-direction:column;gap:var(--space-md)}
-.ui-layer-top{width:100%;display:flex;align-items:baseline;gap:var(--space-md)}
-.ui-layer-top .ui-layer-dot{align-self:center}
-.ui-layer-play{flex:0 0 auto;align-self:center;margin-left:var(--space-md);width:var(--track-button-size);height:var(--track-button-size);border-radius:50%;border:1px solid var(--line-strong);background:transparent;color:var(--text);cursor:pointer;font:600 9px/1 -apple-system,Arial,sans-serif;padding:0;display:inline-flex;align-items:center;justify-content:center;transition:background 120ms,color 120ms}
+.ui-layer-top{display:flex;align-items:center;gap:8px;min-width:0}
+.ui-layer-play{flex:none;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;
+  background:var(--bg-control);color:var(--text);cursor:pointer;transition:background 120ms,color 120ms}
+.ui-layer-play::before{content:'';width:0;height:0;border-block:4px solid transparent;border-left:7px solid currentColor;transform:translateX(1px)}
 .ui-layer-play:hover{background:var(--track-action-hover-bg)}
-.ui-layer-play-on{background:var(--playback-active-bg);border-color:var(--playback-active-bg);color:var(--playback-active-text)}
-.ui-layer-name{flex:1 1 0;min-width:0} /* базис 0: при нехватке места сначала ужимается meta, а не название */
-.ui-layer-meta{flex:0 1 auto;min-width:0;font:500 10px ui-monospace,Menlo,monospace;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ui-loop-bar{display:block;width:100%;height:22px;margin-top:var(--space-2xs)}
-.ui-layer-dot-rec{background:var(--recording-color);box-shadow:0 0 6px var(--recording-glow)}
+.ui-layer-play:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ui-layer-play-on{background:color-mix(in srgb,var(--accent) 20%,var(--bg-control));color:var(--accent)}
+.ui-layer-play-on:hover{background:color-mix(in srgb,var(--accent) 30%,var(--bg-control))}
+.ui-layer-play-on::before{width:7px;height:7px;border:0;border-radius:1px;background:currentColor;transform:none}
+.ui-loop-bar{display:block;width:100%;height:20px}
+.ui-layer .ui-layer-dot-rec{background:var(--recording-color);box-shadow:0 0 6px var(--recording-glow)}
 .ui-btn-rec{color:var(--recording-button-text);border-color:var(--recording-button-border)}
 /* Заголовки групп дорожек */
 .ui-layer-head{display:flex;align-items:center;gap:var(--space-sm);padding:var(--space-sm) var(--space-sm) var(--space-xs) var(--space-xs);border-radius:var(--radius-md);cursor:pointer;user-select:none;outline:none;color:var(--muted)}
@@ -188,7 +192,7 @@ body{margin:0;background:var(--bg-page)}
 .ui-layer-chev{width:0;height:0;border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform 120ms;transform-origin:2px 4px}
 .ui-layer-head-closed .ui-layer-chev{transform:rotate(0)}
 .ui-layer-head:not(.ui-layer-head-closed) .ui-layer-chev{transform:rotate(90deg)}
-.ui-layer-head-name{flex:1 1 0;min-width:0;font:700 11px -apple-system,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ui-layer-head-name{flex:1 1 0;min-width:0;font:650 11px system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ui-layer-head-count{font:600 10px ui-monospace,Menlo,monospace;color:var(--dim)}
 .ui-layers-empty-sm{padding:var(--space-xs) var(--space-lg)}
 .ui-layer-input{width:100%;min-width:0;height:24px;padding:0 var(--space-sm);border:1px solid var(--accent);border-radius:var(--radius-md);background:var(--bg-panel);color:var(--text);font:600 12px -apple-system,Arial,sans-serif;outline:none}
@@ -212,13 +216,8 @@ body{margin:0;background:var(--bg-page)}
  .ui-imp-err .ui-imp-msg{color:var(--danger-text)}
  .ui-imp-close{align-self:flex-end;height:var(--compact-control-height);padding:0 14px;border:1px solid var(--lns);border-radius:var(--radius-control);background:var(--ctl);color:var(--t);cursor:pointer;font:700 12px -apple-system,Arial,sans-serif}
  .ui-imp-close:hover{border-color:var(--acc);color:var(--acc)}
- /* Песня обучения заметно отличается от лупа */
- .ui-song-tag{flex:0 0 auto;display:inline-flex;align-items:center;gap:var(--space-xs);padding:var(--space-2xs) 7px;border-radius:var(--radius-pill);background:rgba(96,165,250,.16);border:1px solid rgba(96,165,250,.45);color:#93c5fd;font:700 10px -apple-system,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
- .ui-layer-song{box-shadow:inset 0 0 0 1px rgba(96,165,250,.28)}
- .ui-layer-song .ui-layer-name{color:#bfdbfe;flex:1 1 60px} /* база > 0: при узкой панели имя не вытесняется шапкой, сжимается вместе с метой */
- .ui-layer-song .ui-layer-meta{flex:0 1 auto}
- .ui-layer-song .ui-layer-top{container-type:inline-size} /* ширина строки решает, показывать ли мету */
- @container (max-width:240px){.ui-layer-song .ui-layer-meta{display:none}} /* очень узко: имя важнее меты */
+.ui-song-tag{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;
+  background:color-mix(in srgb,var(--accent) 12%,var(--bg-control));color:var(--accent);font:600 13px/1 system-ui,sans-serif}
  /* Контекстное меню */
 .ui-ctx{position:fixed;z-index:2000;min-width:190px;padding:var(--space-xs);background:var(--bg-panel);border:1px solid var(--line);border-radius:var(--radius-popover);box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .ui-ctx-item{display:flex;align-items:center;width:100%;height:var(--compact-control-height);padding:0 var(--space-lg);border:0;border-radius:var(--radius-md);background:transparent;color:var(--text);font:500 12px -apple-system,Arial,sans-serif;text-align:left;cursor:pointer;white-space:nowrap}
@@ -231,26 +230,31 @@ body{margin:0;background:var(--bg-page)}
 .ui-resize-w-left{right:-4px}
 .ui-resize-w::after{content:'';position:absolute;top:0;bottom:0;left:3px;width:2px;background:transparent;border-radius:1px;transition:background 120ms}
 .ui-resize-w:hover::after,.ui-resize-w.ui-active::after,.ui-resize-w:focus-visible::after{background:var(--accent)}
-/* Список лупов — плоский, без внешнего контейнера; «квадрат» — сама дорожка лупа (drawBar), между лупами линия */
-.ui-layers{display:flex;flex-direction:column;gap:0;margin-top:var(--space-sm)}
+.ui-layers{display:flex;flex-direction:column;gap:3px;margin-top:var(--space-sm)}
 .ui-layers-empty{color:var(--dim);font:500 11px -apple-system,Arial,sans-serif;line-height:1.5;padding:var(--space-sm) var(--space-2xs)}
-/* Строка лупа — без карточки: плоская, разделитель между лупами линией */
-.ui-layer{display:flex;flex-direction:column;align-items:stretch;gap:var(--space-2xs);padding:var(--space-md) var(--space-md) var(--space-md) var(--space-lg);border-radius:0;background:transparent;cursor:pointer;user-select:none;outline:none;border:0;border-bottom:1px solid var(--line);transition:background 120ms}
-.ui-layer:hover{background:var(--bg-hover);border-radius:var(--radius-md)}
-.ui-layer:last-child{border-bottom-color:transparent}
-.ui-layer-top{width:100%}
+.ui-layer{display:flex;flex-direction:column;gap:6px;padding:7px 8px 6px;border:1px solid transparent;border-radius:10px;
+  background:transparent;cursor:pointer;user-select:none;outline:none;transition:background 120ms,border-color 120ms}
 .ui-layer:hover{background:var(--bg-hover)}
-.ui-layer:focus-visible{outline:1px solid var(--accent);outline-offset:-1px}
-.ui-layer-active{background:var(--bg-hover)}
-.ui-layer-dot{width:var(--status-dot-size);height:var(--status-dot-size);border-radius:50%;background:var(--line-strong);flex:0 0 auto}
-.ui-layer-active .ui-layer-dot{background:var(--accent);box-shadow:0 0 6px var(--accent)}
-.ui-layer-main{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--space-2xs)}
-.ui-layer-name{font:600 12px -apple-system,Arial,sans-serif;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ui-layer-meta{font:500 10px ui-monospace,Menlo,monospace;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ui-layer-x{flex:0 0 auto;width:var(--track-button-size);height:var(--track-button-size);border:0;border-radius:var(--radius-md);background:transparent;color:var(--dim);font:500 16px/1 ui-monospace,Menlo,monospace;cursor:pointer;opacity:0;transition:opacity 120ms,background 120ms}
-.ui-layer:hover .ui-layer-x,.ui-layer-x:focus-visible{opacity:1}
-.ui-layer-x:hover{background:var(--bg-panel);color:var(--text)}
+.ui-layer:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ui-layer-active,.ui-layer-active:hover{background:color-mix(in srgb,var(--accent) 10%,var(--bg-panel));
+  border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+.ui-layer-dot{width:6px;height:6px;margin:0 7px;border-radius:50%;background:var(--dim);flex:none}
+.ui-layer-active .ui-layer-dot:not(.ui-layer-dot-rec){background:var(--accent)}
+.ui-layer-main{display:flex;flex:1 1 0;min-width:0;flex-direction:column;gap:2px}
+.ui-layer-name{font:600 12px/1.25 system-ui,sans-serif;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ui-layer-meta{font:500 10px/1.2 ui-monospace,Menlo,monospace;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:900px){.ui-col-left{display:none}}
+${embedded ? `
+  .ui-col-right{max-width:40vw}
+  .track-controls{position:fixed;top:64px;left:8px;gap:4px;z-index:1002;white-space:nowrap}
+  body #top-bar,body .practice-hud{left:8px;transform:none}
+  body:has(#top-bar.metro-on:not([hidden]),.practice-hud.ph-finished:not([hidden])) .track-controls{top:120px}
+  @media (max-width:900px){
+    .roll-hint{display:none}
+    .ui-col-right{top:64px}
+    body:has(#top-bar.metro-on:not([hidden]),.practice-hud.ph-finished:not([hidden])) .ui-col-right{top:120px}
+  }
+` : ''}
 /* Плейсхолдеры */
 .ui-sel-search::placeholder,.ui-scrubber input::placeholder{color:var(--dim);opacity:1}
 /* Вертушки (detent dial) */
@@ -628,7 +632,7 @@ export function Stack(...panels: (StackOpts | PanelLike)[]): HTMLElement {
             resizer.releasePointerCapture(e.pointerId); resizer.classList.remove('ui-active');
             apply(startH + e.clientY - startY, true);
         });
-        resizer.addEventListener('dblclick', () => { try { localStorage.removeItem(key); } catch { /* приватный режим */ } heights[i] = null; apply(); });
+        resizer.addEventListener('dblclick', () => { removeSetting(key); heights[i] = null; apply(); });
         window.addEventListener('resize', () => apply());
         return resizer;
     };
@@ -670,7 +674,7 @@ export function Stack(...panels: (StackOpts | PanelLike)[]): HTMLElement {
         applyW(startW + delta(e.clientX), true);
     };
     handle.addEventListener('pointerup', endW); handle.addEventListener('pointercancel', endW);
-    handle.addEventListener('dblclick', () => { try { localStorage.removeItem(wKey); } catch { /* приватный режим */ } applyW(DEF_W, true); });
+    handle.addEventListener('dblclick', () => { removeSetting(wKey); applyW(DEF_W, true); });
     handle.addEventListener('keydown', (e) => {
         const d = ({ ArrowLeft: -20, ArrowRight: 20 } as Record<string, number>)[e.key];
         if (!d) return;

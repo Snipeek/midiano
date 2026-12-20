@@ -2,7 +2,7 @@
 // Раньше камера была полупрозрачным слоем на весь экран, затем «простынёй» контролов под превью —
 // теперь сверху ряда «● Записать / ■ Остановить» и режим «Экран», снизу камера, обновление, выбор, зум.
 import { record } from './record';
-import { Scrubber, PanelApi } from './ui'; // готовый компонент-ползунок приложения (капсула, бегунок, моноширинное значение)
+import { Button, Scrubber } from './ui'; // готовый компонент-ползунок приложения (капсула, бегунок, моноширинное значение)
 
 const style = document.createElement('style');
 style.textContent = `
@@ -52,7 +52,7 @@ const chip = (label: string, title: string, onClick: (e: MouseEvent) => void): H
 // Сообщение об ошибке getUserMedia: NotAllowedError — «нет доступа», иначе имя/message
 const camError = (e: unknown): string => { const err = e as { name?: string; message?: string } | null; return err?.name === 'NotAllowedError' ? 'нет доступа' : (err?.message || 'ошибка'); };
 
-export const setupCameraStream = (panel: PanelApi): (() => void) => {
+export const setupCameraStream = (container: HTMLElement): (() => void) => {
     let currentStream: MediaStream | null = null;
 
     const cameraParams: { cameraId: string; availableDevices: { id: string; label: string }[] } = { cameraId: 'default', availableDevices: [] };
@@ -69,8 +69,7 @@ export const setupCameraStream = (panel: PanelApi): (() => void) => {
     const frame = document.createElement('div'); frame.className = 'cam-frame'; frame.append(videoElement, recBadge, top, bottom, empty);
     const box = document.createElement('div'); box.className = 'cam'; box.append(frame);
 
-    panel.group('Камера и запись');
-    panel.add(box);
+    container.append(box);
 
     // ---- Режим записи: с экраном (как раньше) или без — камера + звук, без камеры — только звук ----
     let withScreen = true;
@@ -160,9 +159,9 @@ export const setupCameraStream = (panel: PanelApi): (() => void) => {
 
     // ---- Запись: кнопки поверх превью сверху ----
     let recStart = 0, timer: ReturnType<typeof setInterval> | null = null;
-    const recBtn = panel.button('● Записать', async () => { if (await record.start({ screen: withScreen, cameraStream: canvasStream ?? undefined })) setRec(true); });
-    const stopBtn = panel.button('■ Остановить', () => { record.stop(); setRec(false); });
-    recBtn.el.remove(); stopBtn.el.remove(); top.append(recBtn.el, stopBtn.el, recBadge, pick, modeChip); // pick с margin:auto — по центру
+    const recBtn = Button('● Записать', async () => { if (await record.start({ screen: withScreen, cameraStream: canvasStream ?? undefined })) setRec(true); });
+    const stopBtn = Button('■ Остановить', () => { record.stop(); setRec(false); });
+    top.append(recBtn.el, stopBtn.el, recBadge, pick, modeChip); // pick с margin:auto — по центру
     const setRec = (on: boolean): void => {
         recBadge.style.display = on ? 'flex' : 'none';
         recBtn.show(!on); stopBtn.show(on);

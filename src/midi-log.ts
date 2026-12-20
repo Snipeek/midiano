@@ -1,6 +1,5 @@
 // Лог входящих MIDI-сообщений: клавиши (noteon/noteoff), фейдеры и ручки (CC), прочее.
-// Пишется в window.midiLog (последние 500) и показывается панелью «MIDI-лог» в правой колонке.
-import { Panel } from './ui';
+// Последние 500 событий доступны через window.midiLog.
 import { ccLabel, CC_FADERS, keyLabDawCcAction, keyLabTempoStep, TRANSPORT_LABELS } from './domain/midi-map';
 
 export type MidiEntry = {
@@ -18,7 +17,6 @@ export type MidiEntry = {
 
 export const midiLog: MidiEntry[] = [];
 const MAX_ENTRIES = 500;
-const SHOWN = 60; // строк в панели
 
 declare global {
     interface Window {
@@ -42,7 +40,7 @@ const clock = (ms: number): string => {
         + '.' + String(d.getMilliseconds()).padStart(3, '0') + '  +' + (ms / 1000).toFixed(3) + 's';
 };
 
-/** Одна строка лога — то, что уходит и в панель, и в буфер обмена. */
+/** Текстовое представление одного MIDI-события. */
 export const formatMidi = (e: MidiEntry): string => {
     const ch = e.channel === null ? '' : '  кан ' + e.channel;
     switch (e.type) {
@@ -63,10 +61,7 @@ export const formatMidi = (e: MidiEntry): string => {
 export const midiLogText = (): string => midiLog.map(formatMidi).join('\n');
 window.midiLogText = midiLogText;
 
-let render: ((e: MidiEntry) => void) | null = null;
-let paused = false;
-
-/** Добавить событие в лог (массив + панель). Вызывается из main.ts на каждое сообщение WebMidi. */
+/** Добавить входящее событие в журнал. */
 export const logMidi = (device: string, e: { data: Uint8Array; message?: { type?: string } }): MidiEntry | null => {
     const d = e.data;
     if (!d || d.length === 0) return null;
@@ -93,51 +88,7 @@ export const logMidi = (device: string, e: { data: Uint8Array; message?: { type?
     }
     midiLog.push(entry);
     if (midiLog.length > MAX_ENTRIES) midiLog.shift();
-    if (render && !paused) render(entry);
     return entry;
 };
 
-const clear = (): void => { midiLog.length = 0; list.replaceChildren(); empty.hidden = false; };
-window.midiLogClear = clear;
-
-/** Список подключённых входов — строкой над логом (вызывается из main.ts при изменении устройств). */
-export const setMidiDevices = (names: string[]): void => {
-    devices.textContent = names.length ? 'Входы: ' + names.join(', ') : 'Входы: нет устройств — подключите MIDI и разрешите доступ';
-};
-
-const style = document.createElement('style');
-style.textContent = `
-.ml-list{flex:1 1 0;min-height:60px;overflow-y:auto;background:var(--bg-input);border-radius:8px;padding:6px 8px;
-  font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text);white-space:pre;scrollbar-width:thin}
-.ml-list[hidden]{display:none}
-.ml-dev{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ml-empty{color:var(--dim)}
-.ml-row{display:flex;gap:6px}
-.ml-row .ui-btn{width:auto;flex:1 1 0;justify-content:center;height:30px;font-size:12px}
-`;
-document.head.append(style);
-
-const panel = Panel('MIDI-лог');
-const devices = document.createElement('div'); devices.className = 'ml-dev'; devices.textContent = 'Входы: …';
-const list = document.createElement('div'); list.className = 'ml-list'; list.setAttribute('role', 'log'); list.setAttribute('aria-label', 'Журнал MIDI-событий');
-const empty = document.createElement('div'); empty.className = 'ml-empty'; empty.textContent = 'Нажмите клавишу или подвигайте фейдер…';
-list.append(empty);
-
-const clearBtn = panel.button('Очистить', clear);
-const copyBtn = panel.button('Копировать', () => {
-    navigator.clipboard?.writeText(midiLogText()).then(() => { copyBtn.setLabel('Скопировано'); setTimeout(() => copyBtn.setLabel('Копировать'), 1200); }).catch(() => {});
-});
-const pause = panel.toggle('Пауза показа', false, (v: boolean) => { paused = v; });
-
-const row = document.createElement('div'); row.className = 'ml-row'; row.append(clearBtn.el, copyBtn.el);
-panel.add(devices); panel.add(list); panel.add(row); panel.add(pause.el);
-
-// Новые строки сверху: последняя нажатая клавиша всегда видна без прокрутки
-render = (e: MidiEntry): void => {
-    empty.hidden = true;
-    const line = document.createElement('div'); line.textContent = formatMidi(e);
-    list.prepend(line);
-    while (list.children.length > SHOWN + 1) list.lastElementChild?.remove();
-};
-
-export const midiLogPanel = panel;
+window.midiLogClear = () => { midiLog.length = 0; };

@@ -1,3 +1,4 @@
+import { onPracticeChange, practiceActive } from './practice';
 // Топ-бар по центру сверху: метроном · темп (LCD как в Logic Pro) · общая громкость.
 // Темп: тянуть вверх/вниз — изменить; клик без движения — ввести с клавиатуры.
 // Показывает и меняет тот же общий темп (loopConfig.bpm), что и ползунок в GUI.
@@ -24,6 +25,7 @@ export function createTempoDisplay(getBpm: () => number, setBpm: (v: number) => 
 #top-bar{position:fixed;top:8px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:stretch;padding:0 8px;z-index:1002;
   font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--text);background:#0f1118;border:1px solid var(--line-strong);
   border-radius:22px;box-shadow:0 8px 28px rgba(0,0,0,.55);min-height:44px;justify-content:center;transition:min-width 220ms cubic-bezier(.23,1,.32,1)}
+#top-bar[hidden]{display:none}
 .tb-row{display:flex;align-items:center;gap:0;height:44px}
 .tb-sep{display:block;width:1px;height:18px;background:var(--line-strong);margin:0 2px;flex:0 0 auto}
 .tb-sep[hidden]{display:none}
@@ -80,6 +82,9 @@ export function createTempoDisplay(getBpm: () => number, setBpm: (v: number) => 
 
     const bar = document.createElement('div');
     bar.id = 'top-bar';
+    const updatePracticeVisibility = (): void => { bar.hidden = practiceActive(); };
+    onPracticeChange(updatePracticeVisibility);
+    updatePracticeVisibility();
     const row = document.createElement('div');
     row.className = 'tb-row';
     bar.append(row);

@@ -41,52 +41,57 @@ const css = `
 .ui-island{overflow:hidden;min-height:0;opacity:0;transform:translateY(-6px);transition:opacity 200ms,transform 260ms cubic-bezier(.2,.8,.2,1);
   font:13px/1.3 -apple-system,Arial,sans-serif;letter-spacing:normal;text-transform:none;color:var(--text)}
 .ui-panel.island-open .ui-island{opacity:1;transform:none;padding:8px 12px 12px}
-  background:var(--bg-panel);border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.5);
-  display:flex;flex-direction:column;gap:8px;font:13px/1.3 -apple-system,"Helvetica Neue",Arial,sans-serif}
-.ui-gear-pop[hidden]{display:none}
 /* В режиме чата прячем только кнопки списка; сам список показывает обсуждаемый и активный слой */
 .ui-chat-mode > .ui-layer-btns{display:none !important}
 /* Шапка чата («← Назад» + название лупа) встраивается в голову панели «Дорожки»: в режиме чата
    она заменяет заголовок «Дорожки», ⚙ и «остров» настроек; в теле остаются строки лупов и диалог */
 .ui-panel.ui-chat-mode .ui-panel-head > span,.ui-panel.ui-chat-mode .ui-gear,.ui-panel.ui-chat-mode .ui-island-wrap{display:none !important}
-.ai-head{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;flex:1 1 auto;min-width:0}
-.ai-back{flex:0 0 auto;white-space:nowrap;height:30px;padding:0 12px 0 8px;border:0;border-radius:8px;background:var(--bg-control,#171a21);color:var(--text,#e6e8ef);cursor:pointer;
-  font:600 13px -apple-system,Arial,sans-serif;display:inline-flex;align-items:center;gap:6px}
-.ai-back:hover{background:var(--bg-hover,#1a1d26)}
-.ai-head-text{min-width:0;flex:1}
-.ai-head-title{font-weight:600;font-size:13px;letter-spacing:normal;text-transform:none;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai-head{display:flex;flex-direction:row;align-items:center;gap:10px;flex:1 1 auto;min-width:0}
+.ai-back{display:grid;place-items:center;flex:none;width:30px;height:30px;border:1px solid var(--line);border-radius:8px;
+  background:transparent;color:var(--muted);cursor:pointer;font:500 17px/1 system-ui,sans-serif}
+.ai-back:hover{background:var(--bg-hover);color:var(--text)}
+.ai-head-text{display:grid;gap:2px;min-width:0;flex:1}
+.ai-head-title{font:650 13px/1.25 system-ui,sans-serif;letter-spacing:normal;text-transform:none;color:var(--text);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai-head-label{color:var(--muted);font:500 10px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:none}
 
-/* Сообщения — как в Telegram: пузыри с хвостиком, свои справа (цвет), собеседник слева (тёмный) */
-/* Переписка занимает всё свободное место панели, сообщения прижаты к низу (как в мессенджере), поле ввода — под ней */
-.ai-log{flex:1 1 auto;min-height:140px;max-height:none;overflow-y:auto;padding:6px 2px 10px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;scrollbar-width:thin}
-.ai-msg{position:relative;max-width:86%;padding:7px 11px 8px;border-radius:16px;white-space:pre-wrap;word-break:break-word;line-height:1.4;font-size:13.5px}
-.ai-msg + .ai-msg{margin-top:6px}
-.ai-user{align-self:flex-end;background:var(--accent,#3b6fe0);color:#10141c;border-bottom-right-radius:4px}
-.ai-user::after{content:'';position:absolute;right:-6px;bottom:0;border:8px solid transparent;border-left-color:var(--accent,#3b6fe0);border-left-width:10px;border-bottom-width:10px;border-top-width:0}
-.ai-bot{align-self:flex-start;background:var(--bg-control,#1f232d);color:var(--text,#e6e8ef);border:1px solid var(--line,#2a2f3b);border-bottom-left-radius:4px}
-.ai-bot::before{content:'';position:absolute;left:-6px;bottom:0;border:8px solid transparent;border-right-color:#1f232d;border-right-width:10px;border-bottom-width:10px;border-top-width:0}
-.ai-bot.ai-err{border-color:#b4423a;color:#ff9d94}
-/* «Луп применён» — зелёная карточка: заголовок + отдельные бейджи с параметрами */
-.ai-applied{align-self:stretch;display:flex;flex-direction:column;gap:7px;margin-top:8px;padding:10px 12px;border-radius:14px;
-  background:linear-gradient(180deg,rgba(74,222,128,.16),rgba(74,222,128,.08));border:1px solid rgba(74,222,128,.35);color:#c4f5d6;
-  font:500 12px/1.35 -apple-system,Arial,sans-serif}
-.ai-applied-top{display:flex;align-items:center;gap:8px;font-weight:600;font-size:12.5px;color:#a9f0c3}
-.ai-applied-ico{flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:#4ade80;color:#06281a;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
-.ai-applied-tags{display:flex;flex-wrap:wrap;gap:6px;padding-left:26px}
-.ai-applied-tag{padding:2px 9px;border-radius:999px;background:rgba(74,222,128,.14);border:1px solid rgba(74,222,128,.25);font:600 11px/1.5 ui-monospace,Menlo,monospace;color:#d9fbe6}
+.ai-log{flex:1 1 auto;min-height:76px;overflow:auto;display:flex;flex-direction:column;gap:12px;
+  padding:14px 3px 12px;scrollbar-width:thin;overscroll-behavior:contain}
+.ai-log::before{content:'';flex:1 0 0;margin-bottom:-12px}
+.ai-msg{flex:none;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1.55 system-ui,sans-serif}
+.ai-user{align-self:flex-end;max-width:88%;padding:8px 11px;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));
+  border-radius:13px 13px 4px 13px;background:color-mix(in srgb,var(--accent) 16%,var(--bg-control));color:var(--text)}
+.ai-bot{align-self:stretch;position:relative;padding:3px 4px 3px 12px;color:var(--text)}
+.ai-bot::before{content:'';position:absolute;top:5px;bottom:5px;left:1px;width:2px;border-radius:2px;
+  background:color-mix(in srgb,var(--accent) 60%,var(--line))}
+.ai-bot.ai-err{color:#ffaba2}
+.ai-bot.ai-err::before{background:#dc756a}
+.ai-applied{flex:none;display:grid;gap:6px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;
+  background:var(--bg-control);color:var(--text)}
+.ai-applied-top{display:flex;align-items:center;gap:7px;font:600 12px/1.4 system-ui,sans-serif}
+.ai-applied-ico{flex:none;color:#83d8a4;font-size:13px}
+.ai-applied-tags{display:flex;flex-wrap:wrap;gap:4px 7px;color:var(--muted);font:500 10px/1.4 ui-monospace,Menlo,monospace}
+.ai-applied-tag + .ai-applied-tag::before{content:'·';margin-right:7px}
 
-/* Поле ввода — как в ChatGPT: одна капсула, внутри textarea и круглая кнопка ↑ */
-.ai-input{display:flex;align-items:flex-end;gap:8px;padding:6px 6px 6px 14px;border-radius:24px;border:1px solid var(--line,#2a2f3b);
-  background:var(--bg-control,#171a21);transition:border-color 150ms}
-.ai-input:focus-within{border-color:var(--accent,#4c7dff)}
-.ai-input textarea{flex:1;min-width:0;min-height:20px;max-height:120px;padding:6px 0;border:0;background:transparent;color:var(--text,#e6e8ef);font:400 13px/20px -apple-system,Arial,sans-serif;
-  outline:none;resize:none;overflow-y:auto}
-.ai-input textarea::placeholder{color:var(--muted,#8b8f9c)}
-.ai-send{flex:0 0 auto;width:30px;height:30px;border:0;border-radius:50%;background:var(--accent,#4c7dff);color:#10141c;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center}
+.ai-input{display:flex;align-items:flex-end;gap:8px;flex:none;padding:6px 6px 6px 11px;border-radius:12px;
+  border:1px solid var(--line-strong);background:var(--bg-control);transition:border-color 150ms}
+.ai-input:focus-within{border-color:var(--accent)}
+.ai-input textarea{flex:1;min-width:0;min-height:30px;max-height:120px;box-sizing:border-box;padding:5px 0;border:0;
+  background:transparent;color:var(--text);font:400 13px/20px system-ui,sans-serif;outline:none;resize:none;overflow-y:auto}
+.ai-input textarea::placeholder{color:var(--muted)}
+.ai-send{flex:none;width:30px;height:30px;border:0;border-radius:8px;background:var(--accent);color:#10141c;cursor:pointer;
+  display:grid;place-items:center}
 .ai-send svg{width:16px;height:16px}
-.ai-send:disabled{background:var(--bg-control,#2a2f3b);color:var(--muted,#8b8f9c);cursor:default}
-.ai-hint{margin-top:6px;color:var(--muted,#8b8f9c);font-size:11px}
+.ai-send:hover:not(:disabled){filter:brightness(1.14)}
+.ai-send:disabled{background:var(--bg-hover);color:var(--muted);cursor:default}
+.ai-send.ai-busy svg{display:none}
+.ai-send.ai-busy::after{content:'';width:12px;height:12px;border:2px solid var(--line-strong);border-top-color:currentColor;
+  border-radius:50%;animation:ai-spin .8s linear infinite}
+@keyframes ai-spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.ai-send.ai-busy::after{animation:none}}
+.ai-back:focus-visible,.ai-send:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ai-hint{margin:6px 2px 0;color:var(--muted);font:400 10px/1.45 system-ui,sans-serif}
+
 `;
 
 type Msg = { role: 'user' | 'assistant'; content: string };
@@ -145,7 +150,7 @@ function addMsg(text: string, who: 'user' | 'bot', err = false): HTMLElement {
 const atBottom = () => log.scrollHeight - log.scrollTop - log.clientHeight < 32;
 
 function setBusy(b: boolean) {
-    busy = b; sendBtn.disabled = b; sendBtn.innerHTML = ICON; sendBtn.classList.toggle('ai-busy', b);
+    busy = b; sendBtn.disabled = b; sendBtn.setAttribute('aria-label', b ? 'Ожидание ответа' : 'Отправить'); sendBtn.classList.toggle('ai-busy', b);
     input.disabled = b;
 }
 
@@ -160,13 +165,13 @@ export function createAiChat({ onBack, onOpen }: AiChatEvents) {
     if (!document.getElementById('ai-chat-css')) { const st = document.createElement('style'); st.id = 'ai-chat-css'; st.textContent = css; document.head.append(st); }
     // Голова («← Назад» + название лупа) и тело — отдельные узлы: голова лежит в шапке панели, тело — под строками лупов
     const head = document.createElement('div'); head.className = 'ai-view ai-head'; head.hidden = true;
-    head.innerHTML = `<button class="ai-back" type="button">← Назад</button><div class="ai-head-text"><div class="ai-head-title"></div></div>`;
+    head.innerHTML = `<button class="ai-back" type="button" aria-label="К дорожкам" title="К дорожкам">←</button><div class="ai-head-text"><div class="ai-head-title"></div><div class="ai-head-label">ИИ-чат лупа</div></div>`;
     const root = document.createElement('div'); root.className = 'ai-view'; root.hidden = true;
     root.innerHTML = `
-      <div class="ai-log"></div>
-      <div class="ai-input"><textarea placeholder="Трек или жанр…" rows="1"></textarea>
+      <div class="ai-log" role="log" aria-label="Переписка"></div>
+      <div class="ai-input"><textarea aria-label="Сообщение для ИИ" placeholder="Например, добавь синкопы на хэте…" rows="1"></textarea>
         <button class="ai-send" type="button" aria-label="Отправить">${ICON}</button></div>
-      <div class="ai-hint">Назовите трек или жанр — «похоже на Billie Jean», «техно 128» — луп применится к слою и запустится.</div>`;
+      <div class="ai-hint">Enter — отправить · Shift+Enter — новая строка</div>`;
     log = root.querySelector('.ai-log')!;
     input = root.querySelector('textarea')!;
     sendBtn = root.querySelector('.ai-send')!;
@@ -174,7 +179,7 @@ export function createAiChat({ onBack, onOpen }: AiChatEvents) {
     input.addEventListener('input', fit);
     head.querySelector('.ai-back')!.addEventListener('click', onBack);
     sendBtn.addEventListener('click', submit);
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); } });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } });
     return {
         head, main: root,
         /** Показать чат для слоя. applyLoop вызывается с распарсенным лупом. */
@@ -270,7 +275,7 @@ const plural = (n: number, one: string, few: string, many: string) => { const m1
 function addApplied(spec: LoopSpec, parent: ParentNode = log) {
     const ok = document.createElement('div'); ok.className = 'ai-applied';
     const top = document.createElement('div'); top.className = 'ai-applied-top';
-    const ico = document.createElement('span'); ico.className = 'ai-applied-ico'; ico.textContent = '✓';
+    const ico = document.createElement('span'); ico.className = 'ai-applied-ico'; ico.textContent = '✓'; ico.setAttribute('aria-hidden', 'true');
     top.append(ico, Object.assign(document.createElement('span'), { textContent: 'Луп применён и запущен' }));
     const tags = document.createElement('div'); tags.className = 'ai-applied-tags';
     for (const t of [...(spec.name ? [spec.name] : []), `${spec.hits.length} ${plural(spec.hits.length, 'удар', 'удара', 'ударов')}`, `${spec.bpm} BPM`, `${spec.bars} ${plural(spec.bars, 'такт', 'такта', 'тактов')}`]) {

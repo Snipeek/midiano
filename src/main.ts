@@ -1,7 +1,8 @@
 import { WebMidi, type Input, type MessageEvent, type NoteMessageEvent, type ControlChangeMessageEvent } from 'webmidi';
-import { PolySynth, Synth, Reverb, Analyser, Sampler, Buffer, start, Destination, context, LFO, Gain, Frequency, Signal, WaveShaper, type ToneAudioBuffer, type ToneBufferSource } from 'tone';
+import { PolySynth, Synth, Reverb, Analyser, Sampler, start, Destination, context, LFO, Gain, Frequency, Signal, WaveShaper, type ToneBufferSource } from 'tone';
 import { getEnharmonicNote } from '@/enharmonic';
 import { notes } from './notes';
+import { openSoundLayers } from './domain/open-sounds';
 // import {setupAnalyser} from '@/sphere';
 import { applyTempo, initGui } from '@/gui';
 import { updateBPM } from './bpm';
@@ -13,7 +14,7 @@ import { loop, loopConfig, loopHit, loopPlay, loopStop, loopToggle } from './loo
 import { KEY_WHITE, KEY_BLACK, KEY_DRUMS } from './keys';
 import { PAD_COUNT } from './domain/pads';
 import { onPracticeChange, practiceActive, practiceNoteOn } from './practice';
-import { logMidi, setMidiDevices } from './midi-log';
+import { logMidi } from './midi-log';
 import { CC_PADS, CC_FADERS, CC_KNOBS, isKeyLabTransportPort, keyLabDawCcAction, keyLabTempoStep, keyLabTransportAction, type TransportAction } from './domain/midi-map';
 import { midiFromName, midiToName } from './domain/song';
 import { clampBpm } from './domain/tempo';
@@ -85,6 +86,7 @@ type Instrument = {
   triggerRelease: (note: string) => void;
   release: Sampler['release'];
   connect: (destination: Parameters<Sampler['connect']>[0]) => unknown;
+  dispose: () => void;
 };
 type InstrumentArgs = { lib: string; instrument: string };
 
@@ -122,36 +124,37 @@ class ExpressiveSynth extends Synth {
 
 const initInstrument = ({ lib, instrument }: InstrumentArgs): Instrument => {
   const isSalamander = lib === SALAMANDER.lib;
-  const baseUrl = isSalamander ? SALAMANDER.baseUrl : `https://gleitz.github.io/midi-js-soundfonts/${lib}/${instrument}/`;
+  const openLayers = openSoundLayers(lib, instrument);
+  const baseUrl = openLayers ? `${import.meta.env.BASE_URL}sounds/open/${lib}/${instrument}/`
+    : isSalamander ? SALAMANDER.baseUrl : `https://gleitz.github.io/midi-js-soundfonts/${lib}/${instrument}/`;
+  const layers = openLayers ?? [{ minVelocity: 0, urls: isSalamander ? SALAMANDER_URLS : notes(1, 7, '.mp3') }];
   const detachVoices = new Map<SamplerVoice, () => void>();
-  const instr = new Sampler({
-    // Salamander Grand Piano (Yamaha C5) — Alexander Holm, CC-BY 3.0; ogg вместо mp3
-    urls: isSalamander ? SALAMANDER_URLS : notes(1, 7, '.mp3'),
-    attack: 0.01,  // Время нарастания (сек)
-    release: 0.5,  // Время затухания
-    baseUrl, //`/sounds/${instrument}/`, //
-    onload: () => trimSampleStarts(instr),
-  }).toDestination();
-
-  instr.connect(reverb);
-
-  // Проба первого семпла: если CDN недоступен, Sampler молчит — включаем синтез-запас
-  // ВАЖНО: у Sampler нет публичного baseUrl (instr.baseUrl → undefined → адрес «undefinedA0.ogg» → вечный fallback)
-  const firstUrl = baseUrl + (isSalamander ? 'A0.ogg' : 'C4.mp3');
-  // onload нельзя передавать null: Tone 15 вызывает this.onload() как функцию → TypeError → ложный fallback
-  const probe = new Buffer(firstUrl, () => {}, (err: Error) => {
-    console.warn('Семплы не загрузились, включено синтезированное фортепиано:', firstUrl, err?.message || err);
-    probes = probes.filter(p => p !== probe);
-    detachVoices.forEach(detach => detach());
+  let disposed = false;
+  const onError = (error: Error): void => {
+    if (disposed) return;
+    console.warn('Семплы не загрузились, включено синтезированное фортепиано:', baseUrl, error);
     onInstrumentReady(fallbackPiano());
-    instr.dispose();
-  });
-  probes.push(probe);
-  // Tone 15 хранит созданные голоса Sampler в приватной карте MIDI-нот.
-  const voices = (instr as unknown as { _activeSources: Map<number, SamplerVoice[]> })._activeSources;
+  };
+  const samplers = layers.map(({ minVelocity, urls }) => {
+    const sampler = new Sampler({
+      urls,
+      attack: 0.01,
+      release: 0.5,
+      baseUrl,
+      onload: () => { if (!disposed) trimSampleStarts(sampler); },
+      onerror: onError,
+    }).toDestination();
+    sampler.connect(reverb);
+    // Tone 15 хранит созданные голоса Sampler в приватной карте MIDI-нот.
+    const voices = (sampler as unknown as { _activeSources: Map<number, SamplerVoice[]> })._activeSources;
+    return { minVelocity, sampler, voices };
+  }).reverse();
   return {
-    triggerAttack(note, time, velocity) {
-      instr.triggerAttack(note, time, velocity);
+    triggerAttack(note, time, velocity = 1) {
+      const layer = samplers.find(({ minVelocity }) => Math.round(velocity * 127) >= minVelocity);
+      if (!layer?.sampler.loaded) return;
+      const { sampler, voices } = layer;
+      sampler.triggerAttack(note, time, velocity);
       const noteVoices = voices.get(Frequency(note).toMidi());
       const voice = noteVoices?.[noteVoices.length - 1];
       if (!voice) return;
@@ -170,14 +173,18 @@ const initInstrument = ({ lib, instrument }: InstrumentArgs): Instrument => {
         onEnded(source);
       };
     },
-    triggerRelease: (note) => instr.triggerRelease(note),
-    get release() { return instr.release; },
-    set release(value) { instr.release = value; },
-    connect: (destination) => instr.connect(destination),
+    triggerRelease: note => samplers.forEach(({ sampler }) => sampler.triggerRelease(note)),
+    get release() { return samplers[0].sampler.release; },
+    set release(value) { samplers.forEach(({ sampler }) => { sampler.release = value; }); },
+    connect: destination => samplers.forEach(({ sampler }) => sampler.connect(destination)),
+    dispose() {
+      disposed = true;
+      detachVoices.forEach(detach => detach());
+      samplers.forEach(({ sampler }) => sampler.dispose());
+    },
   };
 }
 
-let probes: ToneAudioBuffer[] = [];
 let onInstrumentReady: (inst: Instrument) => void = () => {};
 
 // Запасное фортепиано с интерфейсом Sampler (triggerAttack/triggerRelease/release/connect)
@@ -189,6 +196,7 @@ const fallbackPiano = (): Instrument => {
     triggerAttack: (note, time, velocity) => synth.triggerAttack(note, time, velocity),
     triggerRelease: (note) => synth.triggerRelease(note),
     connect: (destination) => synth.connect(destination),
+    dispose: () => { synth.dispose(); },
     // PolySynth не имеет .envelope — меняется через set(), иначе присваивание бросает TypeError
     get release() { return (synth.get() as { envelope: { release: number } }).envelope.release; },
     set release(v) { synth.set({ envelope: { release: v } }); },
@@ -199,17 +207,17 @@ const config = { lib: 'MusyngKite', instrument: 'violin-mp3', currentBPM: 0, pad
 
 let piano: Instrument = initInstrument(
   initGui(config, (args: InstrumentArgs) => {
-    probes.forEach(p => p.dispose()); probes = [];
     setPiano(initInstrument(args));
   }, () => releaseAllNotes(false))
 );
 
 const setPiano = (instrument: Instrument): void => {
   releaseAllNotes();
+  piano.dispose();
   piano = instrument;
 };
 
-// Проба не может подменить инструмент напрямую (piano ещё не присвоен) — через колбэк
+// При ошибке загрузки переключаемся на запасной синтезатор.
 onInstrumentReady = (inst) => setPiano(inst);
 
 window.addEventListener('click', async () => {
@@ -397,7 +405,6 @@ void WebMidi.enable().then(() => {
   // Один набор обработчиков на каждый вход, в том числе подключённый после запуска.
   const watchedInputs = new WeakSet<Input>();
   const watchInputs = (): void => {
-    setMidiDevices(WebMidi.inputs.map(input => input.name));
     for (const input of WebMidi.inputs) {
       if (watchedInputs.has(input)) continue;
       watchedInputs.add(input);
@@ -427,7 +434,6 @@ void WebMidi.enable().then(() => {
   WebMidi.addListener('portschanged', watchInputs);
   watchInputs();
 }).catch((error: unknown) => {
-  setMidiDevices([]);
   console.warn('Web MIDI недоступен:', error);
 });
 

@@ -4,21 +4,25 @@ import { metronomeConfig, setMetronome, updateMetronome } from './metronome';
 import { drumsConfig, updateDrums, setDrumKit, DRUM_KITS, PADS } from './drums';
 import { loopConfig, setLoopBpm, saveLoopConfig } from './loop';
 import { createTempoDisplay } from './tempo-display';
-import { Panel, Stack, Scrubber, Toggle } from './ui';
+import { Panel, Stack, Scrubber, Toggle, Select } from './ui';
+import { createEmbeddedTrack } from './embed';
 import { createLayersPanel } from './layers';
 import { rollConfig, setRollDirection } from './planes';
-import { midiLogPanel } from './midi-log';
 import { clampBpm } from './domain/tempo';
 import { CC_KNOBS } from './domain/midi-map';
 import { playModes, type PlayModes } from './domain/play-modes';
 import { SEMITONES } from './domain/song';
-import { readRawSetting, writeRawSetting } from './domain/settings';
+import { openSoundBanks, openSoundNames } from './domain/open-sounds';
+import { embedded, readRawSetting, writeRawSetting, readSetting, writeSetting } from './domain/settings';
+import { KEY_RANGES } from './domain/key-range';
+import { keyRange, setKeyRange } from './key-range';
 
 /** Состояние инструмента: библиотека и звук — источник правды для списка и URL; padChannel — MIDI-канал пэдов (0 = выкл). */
 export type GuiConfig = { lib: string; instrument: string; currentBPM?: number; averageBPM?: number; padChannel?: number };
 
 const db = (v: number): string => v + ' dB';
 const TAB_KEY = 'ui-tab:instr';
+const CONTROLS_TAB_KEY = 'ui-tab:controls';
 // drumsConfig хранит микс пэдов в полях pad0..pad7 — обращение по вычисляемому ключу
 const padMix = drumsConfig as unknown as Record<string, number>;
 
@@ -62,6 +66,8 @@ export const initGui = (
     const NAMES_CACHE = 'midiano-instruments:v1';
     async function loadInstruments(lib: string): Promise<string[] | null> {
         if (lib === 'Salamander') return ['grand-piano']; // Alexander Holm, CC-BY 3.0
+        const openNames = openSoundNames(lib);
+        if (openNames) return openNames;
         const url = `https://raw.githubusercontent.com/gleitz/midi-js-soundfonts/gh-pages/${lib}/names.json`;
         for (let attempt = 0; attempt < 3; attempt++) {
             try {
@@ -69,12 +75,12 @@ export const initGui = (
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 const names = await response.json();
                 if (!Array.isArray(names) || !names.length) throw new Error('names.json пуст');
-                try { localStorage.setItem(NAMES_CACHE + ':' + lib, JSON.stringify(names)); } catch { /* приватный режим */ }
+                writeSetting(NAMES_CACHE + ':' + lib, names);
                 return (names as string[]).map(item => item + '-mp3');
             } catch (e) { console.warn('loadInstruments failed', e); await new Promise(r => setTimeout(r, 400 * (attempt + 1))); }
         }
         try {
-            const c = JSON.parse(localStorage.getItem(NAMES_CACHE + ':' + lib) || 'null');
+            const c = readSetting(NAMES_CACHE + ':' + lib);
             if (Array.isArray(c) && c.length) return (c as string[]).map(item => item + '-mp3');
         } catch { /* нет кэша */ }
         return null;
@@ -85,12 +91,11 @@ export const initGui = (
     const panel = Panel('Управление');
     // Барабаны живут во вкладке «Пэды» панели «Инструмент» — отдельной панели нет
     const ctrl = Panel('Контроллер');
-    // Журнал входящих MIDI-сообщений (клавиши, фейдеры) — внизу правой колонки, высоту можно уменьшить ресайзером
-    Stack({ side: 'right' }, instr, panel, ctrl, midiLogPanel);
+    Stack({ side: 'right' }, instr, panel, ctrl);
     // Контролы лупера живут внутри панели «Дорожки»: передаём строителя, чтобы не плодить панель «Loop»;
     // панель возвращает хук записи — по нему верхняя капсула рисует кнопку ●
     // панели передаём хук темпа: включение лупа принимает его BPM как общий
-    const layers = createLayersPanel(buildLoopControls, { setBpm: applyTempo });
+    const record = embedded ? createEmbeddedTrack(applyTempo) : createLayersPanel(buildLoopControls, { setBpm: applyTempo }).record;
 
     // Общая громкость всего звука — вертушка (9-й фейдер Arturia, CC 28, крутит её же)
     // Единая точка изменения общей громкости: вертушка «Master», фейдер, CC и топ-бар идут через неё,
@@ -101,7 +106,7 @@ export const initGui = (
 
     // ---- Инструмент ----
     // Панель «Инструмент» — сама по себе сайдбар, отдельная группа-заголовок внутри не нужна
-    const libraries = ['Salamander', 'FatBoy', 'FluidR3_GM', 'MusyngKite', 'Tabla'];
+    const libraries = ['Salamander', 'FatBoy', 'FluidR3_GM', 'MusyngKite', 'Tabla', ...openSoundBanks];
     const casStyle = document.createElement('style');
     casStyle.textContent = `
 .cas{display:flex;flex-direction:column;flex:1 1 0;min-height:0;margin:0 -12px} /* в края панели (поля тела 12 px): рамок-в-рамках нет */
@@ -211,13 +216,20 @@ export const initGui = (
 .ui-tab{background:none;border:0;color:var(--muted);font:600 13px -apple-system,Arial,sans-serif;padding:4px 10px;border-radius:8px;cursor:pointer;transition:color 150ms,background 150ms}
 .ui-tab:hover{color:var(--text)}
 .ui-tab[aria-selected="true"]{background:var(--accent-soft);color:var(--text)}
+.ui-tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ui-controls-tabs{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.ui-controls-tabs .ui-tab{flex:none;white-space:nowrap}
+.ui-controls-tab-panel{display:flex;flex-direction:column;gap:var(--space-sm);min-width:0}
+.ui-controls-tab-panel[hidden]{display:none}
 .cas-pads{display:flex;flex-direction:column;gap:2px;flex:1 1 0;min-height:0}
 .cas-pads .cas{min-height:100px}
 .cas-pads[hidden]{display:none}
 .cas[hidden]{display:none}
 `;
     const padsBox = el('div', 'cas-pads'); padsBox.hidden = true; instr.add(padsBox);
-    const head = instr.el.querySelector('.ui-panel-head') as HTMLElement; head.querySelector('span')?.remove();
+    // Клавиатура пользователя: сколько клавиш на физическом MIDI-пианино. Видна в обеих вкладках.
+    // Ноты вне диапазона в обучении не требуют нажатия, а на рулоне чужие клавиши приглушены.
+    instr.add(Select('Клавиатура', KEY_RANGES.map(r => ({ value: String(r.keys), label: r.label })), String(keyRange.keys), v => setKeyRange(Number(v))).el);
     const tabs = el('div', 'ui-tabs'); tabs.setAttribute('role', 'tablist');
     const tabOf = (name: string, target: HTMLElement): HTMLButtonElement => {
         const t = el('button', 'ui-tab', name) as HTMLButtonElement; t.type = 'button'; t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', 'false');
@@ -230,7 +242,7 @@ export const initGui = (
         tabs.append(t); return t;
     };
     const tInstr = tabOf('Инструмент', box), tPads = tabOf('Пэды', padsBox);
-    head.prepend(tabs);
+    instr.header.replaceChildren(tabs);
     const openTab = (): void => { (readRawSetting(TAB_KEY) === 'pads' ? tPads : tInstr).click(); };
 
     const renderList = (): void => {
@@ -328,14 +340,77 @@ export const initGui = (
         volume: { get: () => metronomeConfig.volume, set: (v: number) => { metronomeConfig.volume = v; updateMetronome(); } },
     };
 
-    panel.group('Режимы игры');
+    const controlsTabs = el('div', 'ui-tabs ui-controls-tabs');
+    controlsTabs.setAttribute('role', 'tablist');
+    controlsTabs.setAttribute('aria-label', 'Управление');
+    panel.header.replaceChildren(controlsTabs);
+    const controlSections = [
+        ['play', 'Режимы игры'],
+        ['camera', 'Камера и запись'],
+        ['display', 'Экран'],
+    ].map(([key, label], index) => {
+        const tab = el('button', 'ui-tab', label) as HTMLButtonElement;
+        tab.type = 'button';
+        tab.id = `control-tab-${key}`;
+        tab.setAttribute('role', 'tab');
+        const content = el('div', 'ui-controls-tab-panel');
+        content.id = `control-panel-${key}`;
+        content.setAttribute('role', 'tabpanel');
+        content.setAttribute('aria-labelledby', tab.id);
+        tab.setAttribute('aria-controls', content.id);
+        tab.addEventListener('click', () => selectControlsTab(index));
+        controlsTabs.append(tab);
+        panel.add(content);
+        return { key, tab, content };
+    });
+    function selectControlsTab(index: number): void {
+        controlSections.forEach(({ tab, content }, i) => {
+            const selected = index === i;
+            tab.setAttribute('aria-selected', String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+            content.hidden = !selected;
+        });
+        const { key, tab } = controlSections[index];
+        const strip = controlsTabs.getBoundingClientRect();
+        const item = tab.getBoundingClientRect();
+        if (item.left < strip.left) controlsTabs.scrollLeft += item.left - strip.left;
+        else if (item.right > strip.right) controlsTabs.scrollLeft += item.right - strip.right;
+        writeRawSetting(CONTROLS_TAB_KEY, key);
+    }
+    controlsTabs.addEventListener('wheel', event => {
+        if (event.ctrlKey || event.deltaX || !event.deltaY) return;
+        const before = controlsTabs.scrollLeft;
+        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? controlsTabs.clientWidth : 1;
+        controlsTabs.scrollLeft += event.deltaY * unit;
+        if (controlsTabs.scrollLeft !== before) event.preventDefault();
+    }, { passive: false });
+    controlsTabs.addEventListener('keydown', event => {
+        const index = controlSections.findIndex(({ tab }) => tab === event.target);
+        if (index < 0) return;
+        const last = controlSections.length - 1;
+        let next: number;
+        switch (event.key) {
+            case 'ArrowLeft': next = index === 0 ? last : index - 1; break;
+            case 'ArrowRight': next = index === last ? 0 : index + 1; break;
+            case 'Home': next = 0; break;
+            case 'End': next = last; break;
+            default: return;
+        }
+        event.preventDefault();
+        selectControlsTab(next);
+        controlSections[next].tab.focus({ preventScroll: true });
+    });
+    const savedControlsTab = readRawSetting(CONTROLS_TAB_KEY);
+    selectControlsTab(Math.max(0, controlSections.findIndex(({ key }) => key === savedControlsTab)));
+    const [playTab, cameraTab, displayTab] = controlSections.map(({ content }) => content);
+    const playSelect = (...args: Parameters<typeof Select>): void => { playTab.append(Select(...args).el); };
     function setPlayMode<K extends keyof PlayModes>(key: K, value: PlayModes[K]): void {
         if (playModes[key] === value) return;
         onPlayModesChange();
         playModes[key] = value;
     }
 
-    panel.select('Chord', [
+    playSelect('Chord', [
         { value: 'off', label: 'Chord · Выкл.' },
         { value: 'major', label: 'Мажорный аккорд' },
         { value: 'minor', label: 'Минорный аккорд' },
@@ -345,7 +420,7 @@ export const initGui = (
         { value: 'minor7', label: 'm7 · Малый минорный' },
     ], playModes.chord, value => setPlayMode('chord', value as PlayModes['chord']));
 
-    panel.select('Scale', [
+    playSelect('Scale', [
         { value: 'off', label: 'Scale · Выкл.' },
         { value: 'major', label: 'Мажорная гамма' },
         { value: 'minor', label: 'Натуральный минор' },
@@ -353,31 +428,30 @@ export const initGui = (
         { value: 'majorPentatonic', label: 'Мажорная пентатоника' },
         { value: 'minorPentatonic', label: 'Минорная пентатоника' },
     ], playModes.scale, value => setPlayMode('scale', value as PlayModes['scale']));
-    panel.select('Тоника', SEMITONES.map((note, index) => ({
+    playSelect('Тоника', SEMITONES.map((note, index) => ({
         value: String(index), label: 'Тоника · ' + note,
     })), String(playModes.root), value => setPlayMode('root', Number(value)));
 
-    panel.select('Arp', [
+    playSelect('Arp', [
         { value: 'off', label: 'Arp · Выкл.' },
         { value: 'up', label: 'Arp · Вверх' },
         { value: 'down', label: 'Arp · Вниз' },
         { value: 'upDown', label: 'Arp · Вверх и вниз' },
     ], playModes.arp, value => setPlayMode('arp', value as PlayModes['arp']));
-    panel.select('Длительность шага Arp', [4, 8, 16, 32].map(division => ({
+    playSelect('Длительность шага Arp', [4, 8, 16, 32].map(division => ({
         value: String(division), label: 'Шаг Arp · 1/' + division,
     })), String(playModes.division), value => setPlayMode('division', Number(value)));
 
     // ---- Камера и запись экрана: один блок в Controls (квадрат превью, камера, ● Записать / ■ Остановить) ----
-    setupCameraStream(panel);
+    setupCameraStream(cameraTab);
 
     // ---- Экран: направление клавиатурного рулона (снизу вверх ↔ справа налево) ----
-    panel.group('Экран');
-    panel.toggle('Ноты справа налево', rollConfig.direction === 'left', (v: boolean) => setRollDirection(v ? 'left' : 'up'));
+    displayTab.append(Toggle('Ноты справа налево', rollConfig.direction === 'left', v => setRollDirection(v ? 'left' : 'up')).el);
 
     createTempoDisplay(() => loopConfig.bpm, applyTempo, {
         metro,
         master: { get: () => Destination.volume.value, set: setMaster },
-        record: layers.record,
+        record,
     });
 
     return config;
